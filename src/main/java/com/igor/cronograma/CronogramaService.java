@@ -1,5 +1,6 @@
 package com.igor.cronograma;
 
+import com.igor.shared.Zona;
 import com.igor.cronograma.EventoCronograma.TipoEvento;
 
 import com.igor.documentos.Documento;
@@ -22,7 +23,7 @@ public class CronogramaService {
     
     // Crear un nuevo evento en el cronograma
     public EventoCronograma crearEvento(EventoCronograma evento) {
-        evento.setFechaCreacion(LocalDateTime.now());
+        evento.setFechaCreacion(LocalDateTime.now(Zona.APP));
         return cronogramaRepository.save(evento);
     }
     
@@ -103,7 +104,7 @@ public class CronogramaService {
         EventoCronograma evento = new EventoCronograma();
         evento.setProyectoId(proyectoId);
         evento.setNombreProyecto(nombreProyecto);
-        evento.setFecha(LocalDateTime.now());
+        evento.setFecha(LocalDateTime.now(Zona.APP));
         evento.setTipo(TipoEvento.DOCUMENTO);
         evento.setDescripcion("Documento subido: " + nombreDocumento);
         evento.setDetalles("Archivo: " + nombreDocumento);

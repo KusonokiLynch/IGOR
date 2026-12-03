@@ -1,5 +1,7 @@
 package com.igor.correo;
 
+import java.util.Arrays;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -46,7 +48,10 @@ public class MailController {
                 return "AnalisisYReportes/form";
             }
 
-            String[] destinatarios = destinatario.split("\\s*,\\s*");
+            String[] destinatarios = Arrays.stream(destinatario.split(","))
+                    .map(String::trim)
+                    .filter(d -> !d.isEmpty())
+                    .toArray(String[]::new);
             
             // ✅ FIX: No loguear datos del usuario, solo información de seguridad
             log.info("Intento de envío de correo. Cantidad de destinatarios: {}", destinatarios.length);

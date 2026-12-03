@@ -1,5 +1,6 @@
 package com.igor.documentos;
 
+import com.igor.shared.Zona;
 import com.igor.cronograma.CronogramaService;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,7 +67,7 @@ public class DocumentoService {
         documento.setNombreUsuario(nombreUsuario);
         documento.setDescripcion(descripcion);
         documento.setCategoria(categoria);
-        documento.setFechaSubida(LocalDateTime.now());
+        documento.setFechaSubida(LocalDateTime.now(Zona.APP));
         documento.setEstado("ACTIVO");
         documento.setVersion("1.0");
         
@@ -142,7 +143,7 @@ public class DocumentoService {
             Documento doc = documento.get();
             doc.setDescripcion(descripcion);
             doc.setCategoria(categoria);
-            doc.setFechaModificacion(LocalDateTime.now());
+            doc.setFechaModificacion(LocalDateTime.now(Zona.APP));
             return documentoRepository.save(doc);
         }
         return null;

@@ -111,6 +111,10 @@ public String consultarProyectos(Model model, Authentication auth) {
     public String mostrarFormularioEdicion(@PathVariable String id, Model model) {
         try {
             Proyecto proyecto = proyectoService.buscarPorId(id);
+            if (proyecto == null) {
+                log.warn("Se intentó editar un proyecto inexistente: {}", id);
+                return "redirect:/proyectos/consultar";
+            }
             ProyectoDTO proyectoDTO = convertirProyectoaDTO(proyecto);
             model.addAttribute("proyecto", proyectoDTO);
         } catch (Exception e) {

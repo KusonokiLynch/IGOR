@@ -8,10 +8,10 @@
 		<version>3.5.5</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.example</groupId>
-	<artifactId>IGORPROYECTO</artifactId>
+	<groupId>com.igor</groupId>
+	<artifactId>igor</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>IGORPROYECTO</name>
+	<name>igor</name>
 	<description>Demo project for Spring Boot</description>
 	<url/>
 	<licenses>

@@ -39,7 +39,7 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 |------|-----------|--------|
 | `chore/organizar-repo` | Limpieza del repo, código por módulos (`com.igor`) y bugs de Sonar | ✅ Fusionada (PR #1) |
 | `docs/documentacion-inicial` | Visión, ADRs, backlog y script de Jira | ✅ Fusionada (PR #2) |
-| `chore/monorepo` | Backend movido a `backend/`, README de monorepo, E1 replanteada y `contexto/` | PR abierto |
+| `chore/monorepo` | Backend movido a `backend/`, README de monorepo, E1 replanteada y `contexto/` | PR #4 abierto. Antes de fusionarlo: Root Directory = `backend` en Render |
 ## Sprint actual
 **Sprint 0** (2026-12-03 → 2026-12-17)
 **Meta:** una persona puede recibir su cuenta, activarla, iniciar sesión, recuperar su contraseña y llegar a un panel según su rol.

@@ -17,6 +17,17 @@ Nació como proyecto de grado del SENA (Spring MVC + MongoDB + Thymeleaf). Ahora
 | Despliegue | Render (API) + Neon (BD) + Vercel (frontend) — *propuesta* | [0004](../docs/decisiones/0004-despliegue.md) |
 | Calidad | SonarQube Cloud: cobertura ≥ 90 %, duplicación < 1 % en código nuevo | [0005](../docs/decisiones/0005-quality-gate.md) |
 
+## Estructura del repo (decidida: monorepo)
+
+```
+IGOR/
+├── backend/     Spring Boot (hoy todavía en la raíz; se mueve tras fusionar PR #1 y PR de docs)
+├── frontend/    React + TypeScript (se crea en T-10.4)
+├── docs/        documentación y ADRs
+├── contexto/    estado del proyecto y bitácora
+└── scripts/     utilidades (sync con Jira)
+```
+
 ## Dónde está cada cosa
 | Qué | Dónde |
 |-----|-------|

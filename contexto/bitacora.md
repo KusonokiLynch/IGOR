@@ -10,6 +10,7 @@ Registro de avances y decisiones, del más reciente al más antiguo.
 - **Sprint 0** armado con HU-1.1 a HU-1.5 (crear cuenta → activar → login → panel → recuperar contraseña). Meta del sprint definida en Jira.
 - Se crea esta carpeta `contexto/` para llevar el estado al día.
 - Se espera del dueño: el documento de requisitos no funcionales y los diagramas que se tenían.
+- Decidido: **monorepo** (backend/, frontend/, docs/, contexto/) en lugar de repos separados o submódulos. El código Java se mueve a `backend/` después de fusionar el PR #1 y el de documentación.
 - El dueño pidió que la arquitectura se le **enseñe** paso a paso (es donde más falló el proyecto original).
 
 ## 2026-12-02

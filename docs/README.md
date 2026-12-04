@@ -7,7 +7,7 @@
 | 03 · Dominio | Entidades, estados y modelo de datos | Pendiente |
 | 04 · Arquitectura | Contenedores, stack y despliegue | Pendiente |
 | 05 · Calidad | Estrategia de tests, Quality Gate y Definition of Done | Pendiente |
-| [Backlog](historias/backlog.md) | 10 épicas, 37 historias y 6 tareas técnicas, sincronizadas con Jira | v1 |
+| [Backlog](historias/backlog.md) | 10 épicas, 39 historias y 6 tareas técnicas, sincronizadas con Jira | v1.1 |
 
 ## Decisiones de arquitectura (ADR)
 

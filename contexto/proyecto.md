@@ -1,7 +1,7 @@
 # IGOR — Estado del proyecto
 
 > Este archivo se actualiza cada vez que algo cambia. El registro por fecha está en [bitacora.md](bitacora.md).
-> **Última actualización:** 2026-12-04
+> **Última actualización:** 2026-12-04 (monorepo)
 
 ## Qué es
 Plataforma web para **agencias de software** que gestionan con sus clientes externos todo el ciclo de un proyecto: solicitud → evaluación → proyecto → planificación (hitos y tareas) → entregables → cierre, con historial automático y KPI. La visión completa está en [docs/01-vision.md](../docs/01-vision.md).
@@ -26,12 +26,20 @@ Nació como proyecto de grado del SENA (Spring MVC + MongoDB + Thymeleaf). Ahora
 | Análisis de calidad | SonarQube Cloud, proyecto `KusonokiLynch_IGOR` |
 | Documentación | [docs/](../docs/README.md) |
 
-## Ramas y PR abiertos
+## Estructura del repo (monorepo)
+```
+backend/    API Spring Boot (antes en la raíz)
+frontend/   React + TypeScript (se crea en T-10.4)
+docs/  contexto/  scripts/
+```
+En Render hay que configurar **Root Directory = `backend`** para que encuentre el `Dockerfile`.
+
+## Ramas y PR
 | Rama | Contenido | Estado |
 |------|-----------|--------|
-| `chore/organizar-repo` | Limpieza del repo + código reorganizado por módulos (`com.igor`) + bugs de Sonar | PR #1 abierto, **Quality Gate OK**, pendiente de fusionar |
-| `docs/documentacion-inicial` | Visión, ADRs, backlog, script de Jira, esta carpeta | Subida, sin PR todavía |
-
+| `chore/organizar-repo` | Limpieza del repo, código por módulos (`com.igor`) y bugs de Sonar | ✅ Fusionada (PR #1) |
+| `docs/documentacion-inicial` | Visión, ADRs, backlog y script de Jira | ✅ Fusionada (PR #2) |
+| `chore/monorepo` | Backend movido a `backend/`, README de monorepo, E1 replanteada y `contexto/` | PR abierto |
 ## Sprint actual
 **Sprint 0** (2026-12-03 → 2026-12-17)
 **Meta:** una persona puede recibir su cuenta, activarla, iniciar sesión, recuperar su contraseña y llegar a un panel según su rol.
@@ -61,3 +69,4 @@ Nació como proyecto de grado del SENA (Spring MVC + MongoDB + Thymeleaf). Ahora
 - 🟠 El cluster de MongoDB actual está a nombre de otra persona; se reemplaza por PostgreSQL.
 - 🟡 SonarQube Cloud usa el análisis automático y el gate por defecto ("Sonar way"), sin cobertura. Para exigir 90 % hay que pasar el análisis a CI (T-10.1).
 - 🟡 Elegir la librería de componentes de React (candidatas: MUI y Mantine).
+- 🟡 Render sigue apuntando a la raíz del repo: después de fusionar el monorepo hay que cambiar su **Root Directory** a `backend`.

@@ -35,3 +35,9 @@ application-local.yml
 
 # Documentos de trabajo locales (se migran a Jira)
 CU/
+
+# Frontend (React + Vite)
+node_modules/
+dist/
+coverage/
+*.local

@@ -3,6 +3,8 @@
 Registro de avances y decisiones, del más reciente al más antiguo.
 
 ## 2026-12-04
+- Fusionados el PR #1 (código por módulos) y el PR #2 (documentación). El último commit de la rama de docs (E1 replanteada y `contexto/`) no alcanzó a entrar y se recupera en la rama `chore/monorepo`.
+- **Monorepo:** el dueño eligió un solo repo con carpetas en lugar de varios repos o submódulos. El backend se mueve a `backend/`; `frontend/` se creará con React. Compila y pasan los 11 tests desde la nueva ubicación.
 - Jira conectado (proyecto IGOR, clave `SCRUM`). Se borraron los 4 issues de ejemplo.
 - Alcance decidido: **agencia con clientes externos**, tareas dentro del MVP, el cliente solo ve hitos, avance y entregables, aprobación en dos pasos (el Supervisor evalúa y el Director aprueba), **sin registro público**.
 - Backlog escrito en `docs/historias/backlog.md` y cargado a Jira con `scripts/jira-cargar-backlog.ps1`. Si se vuelve a correr, actualiza sin duplicar (etiqueta `ref-<ID>`).

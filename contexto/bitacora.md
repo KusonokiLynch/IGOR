@@ -4,6 +4,7 @@ Registro de avances y decisiones, del más reciente al más antiguo.
 
 ## 2026-12-04
 - PR #4 (monorepo) fusionado. Sonar falla en `main` (ver pendientes en proyecto.md): el código heredado cuenta como nuevo por el cambio de ruta. Los 8 hotspots son reales: CSRF desactivado, subidas de 50 MB, CORS abierto en 2 controllers y 3 `printStackTrace`.
+- Render: el despliegue después del monorepo **falló** (se configuró Root Directory = `backend`). Falta el log para saber la causa. Recomendación: no revivir la app vieja (tiene los fallos de seguridad y depende del Mongo ajeno); el despliegue que importa es el del backend nuevo (T-10.5).
 - Fusionados el PR #1 (código por módulos) y el PR #2 (documentación). El último commit de la rama de docs (E1 replanteada y `contexto/`) no alcanzó a entrar y se recupera en la rama `chore/monorepo`.
 - **Monorepo:** el dueño eligió un solo repo con carpetas en lugar de varios repos o submódulos. El backend se mueve a `backend/`; `frontend/` se creará con React. Compila y pasan los 11 tests desde la nueva ubicación.
 - PR #3 cerrado: quedó reemplazado por el PR #4.

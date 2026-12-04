@@ -39,7 +39,7 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 |------|-----------|--------|
 | `chore/organizar-repo` | Limpieza del repo, código por módulos (`com.igor`) y bugs de Sonar | ✅ Fusionada (PR #1) |
 | `docs/documentacion-inicial` | Visión, ADRs, backlog y script de Jira | ✅ Fusionada (PR #2) |
-| `chore/monorepo` | Backend movido a `backend/`, README de monorepo, E1 replanteada y `contexto/` | PR #4 abierto, **Quality Gate OK**. Antes de fusionar: en Render suspender el servicio viejo o apagar Auto-Deploy |
+| `chore/monorepo` | Backend movido a `backend/`, README de monorepo, E1 replanteada y `contexto/` | ✅ Fusionada (PR #4) |
 ## Sprint actual
 **Sprint 0** (2026-12-03 → 2026-12-17)
 **Meta:** una persona puede recibir su cuenta, activarla, iniciar sesión, recuperar su contraseña y llegar a un panel según su rol.
@@ -67,6 +67,7 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 ## Pendientes y riesgos
 - 🔴 **Credenciales filtradas** en el historial público de git (MongoDB Atlas, Gmail y Google OAuth). Hay que rotarlas: solo puede hacerlo el dueño de las cuentas (tarea T-10.6, SCRUM-57).
 - 🟠 El cluster de MongoDB actual está a nombre de otra persona; se reemplaza por PostgreSQL.
+- 🔴 **`main` falla el Quality Gate** desde la fusión del PR #4: al cambiar de ruta, todo el código heredado cuenta como "nuevo" (Fiabilidad C por accesibilidad en plantillas Thymeleaf y 8 hotspots sin revisar). Solución en SonarCloud: mover el punto de partida del código nuevo a `da1dd7d` y marcar los hotspots como *Acknowledged* (no *Safe*: son riesgos reales que se corrigen en T-10.3). Hace falta un token de Sonar o que el dueño lo haga en la web.
 - 🟡 SonarQube Cloud usa el análisis automático y el gate por defecto ("Sonar way"), sin cobertura. Para exigir 90 % hay que pasar el análisis a CI (T-10.1).
 - 🟡 Elegir la librería de componentes de React (candidatas: MUI y Mantine).
 - 🟡 Render sigue apuntando a la raíz del repo: después de fusionar el monorepo hay que cambiar su **Root Directory** a `backend`.

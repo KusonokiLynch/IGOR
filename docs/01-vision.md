@@ -1,6 +1,6 @@
 # 01 · Visión del producto
 
-> **Estado:** borrador v0.1 — pendiente de validar con el dueño del producto.
+> **Estado:** v0.2 — preguntas de alcance resueltas con el dueño del producto (2026-12-04).
 
 ## 1. El problema
 
@@ -38,7 +38,7 @@ En cada etapa queda un **historial** de quién hizo qué y cuándo, y los **KPI*
 | **Supervisor** | Líder técnico o jefe de proyecto | Evalúa solicitudes, planifica proyectos, asigna equipo y recursos, revisa entregables antes de que los vea el cliente |
 | **Director** | Gerente o dueño de la empresa | Administra usuarios y clientes, aprueba los proyectos evaluados, ve reportes y KPI de toda la operación |
 
-> El registro público **solo crea cuentas de Cliente**. Los roles internos (Trabajador, Supervisor y Director) los asigna un Director.
+> **No hay registro público abierto.** Un Director crea la empresa cliente e invita a sus contactos por correo; cada contacto activa su cuenta desde la invitación y queda con rol Cliente. Los roles internos (Trabajador, Supervisor y Director) también los asigna un Director. Así nadie puede crearse una cuenta con permisos que no le corresponden.
 
 ## 4. Alcance
 
@@ -46,7 +46,7 @@ En cada etapa queda un **historial** de quién hizo qué y cuándo, y los **KPI*
 
 | Módulo | Incluye |
 |--------|---------|
-| **Acceso** | Login, registro de clientes, recuperar contraseña, permisos por rol |
+| **Acceso** | Login, activación de cuenta por invitación, recuperar contraseña, permisos por rol |
 | **Clientes** | Empresas cliente y sus contactos |
 | **Solicitudes** | Crear, evaluar, aprobar o rechazar, con estados y comentarios |
 | **Proyectos** | Creados a partir de una solicitud aprobada, con hitos, fechas y equipo asignado |
@@ -90,9 +90,12 @@ En cada etapa queda un **historial** de quién hizo qué y cuándo, y los **KPI*
 - Infraestructura gratuita: Render, Neon y Vercel (ver [04-arquitectura](04-arquitectura.md)).
 - Calidad exigida por el Quality Gate de SonarQube Cloud: cobertura ≥ 90 % y duplicación < 1 % (ver [05-calidad](05-calidad.md)).
 
-## 8. Preguntas abiertas
+## 8. Decisiones de alcance (2026-12-04)
 
-- [ ] ¿Para quién está pensado primero: una agencia que atiende clientes externos o un área de TI interna?
-- [ ] ¿Las **tareas** entran en el MVP o basta con hitos?
-- [ ] ¿El cliente puede ver las tareas internas o solo los hitos y entregables?
-- [ ] ¿Hace falta la aprobación del Director para convertir una solicitud en proyecto, o basta con el Supervisor?
+| Pregunta | Decisión |
+|----------|----------|
+| ¿Para quién es primero? | **Agencias y consultoras de software que atienden clientes externos.** El portal del cliente es el diferencial. |
+| ¿Entran las tareas en el MVP? | **Sí.** El equipo trabaja con tareas dentro de cada hito. |
+| ¿Qué ve el cliente? | **Solo hitos, porcentaje de avance y entregables.** Las tareas internas no se le muestran. |
+| ¿Quién convierte una solicitud en proyecto? | **Dos pasos:** el Supervisor evalúa y recomienda, y el Director aprueba. |
+| ¿Registro público? | **No.** Las cuentas de cliente se crean por invitación del Director. |

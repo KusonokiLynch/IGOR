@@ -41,7 +41,7 @@ IGOR/
 | Rama | Contenido | Estado |
 |------|-----------|--------|
 | `chore/organizar-repo` | Limpieza del repo + código reorganizado por módulos (`com.igor`) + bugs de Sonar | PR #1 abierto, **Quality Gate OK**, pendiente de fusionar |
-| `docs/documentacion-inicial` | Visión, ADRs, backlog, script de Jira, esta carpeta | Subida, sin PR todavía |
+| `docs/documentacion-inicial` | Visión, ADRs, backlog, script de Jira, esta carpeta | PR #3 abierto, fusionar después del #1 |
 
 ## Sprint actual
 **Sprint 0** (2026-12-03 → 2026-12-17)

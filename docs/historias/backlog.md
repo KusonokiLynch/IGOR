@@ -11,10 +11,72 @@
 
 ## E1 · Acceso y cuentas
 
-Que cada persona entre a IGOR de forma segura y vea solo lo que le corresponde a su rol.
+Que cada persona entre a IGOR de forma segura y llegue a un panel con lo que le corresponde a su rol. **Sprint 0:** HU-1.1 a HU-1.5. Con ellas queda el camino completo *crear cuenta → activar → iniciar sesión → panel*, y todos los demás módulos se construyen encima de ese panel.
 
-### HU-1.1 · Iniciar y cerrar sesión
-**Como** usuario de IGOR **quiero** iniciar sesión con mi correo y contraseña **para** acceder a las funciones de mi rol.
+### HU-1.1 · Crear cuenta
+**Como** Director **quiero** crear la cuenta de una persona con su rol **para** darle acceso a IGOR sin que tenga que registrarse por su cuenta.
+
+- **Prioridad:** Must
+
+```gherkin
+Escenario: Crear cuenta
+  Dado que soy Director
+  Cuando creo una cuenta con nombre, correo y rol (Cliente, Trabajador, Supervisor o Director)
+  Entonces la cuenta queda en estado "Pendiente de activación"
+  Y la persona recibe un correo con un enlace de activación válido por 72 horas
+
+Escenario: Correo duplicado
+  Dado que ya existe una cuenta con el correo ana@acme.com
+  Cuando intento crear otra con el mismo correo
+  Entonces el sistema lo impide y me muestra la cuenta existente
+
+Escenario: Datos inválidos
+  Dado que estoy creando una cuenta
+  Cuando el correo no tiene un formato válido o falta el rol
+  Entonces el sistema me indica qué campo corregir y no crea la cuenta
+
+Escenario: Solo el Director crea cuentas
+  Dado que soy Supervisor, Trabajador o Cliente
+  Cuando intento crear una cuenta
+  Entonces el sistema me niega el acceso
+
+Escenario: Primer Director de la plataforma
+  Dado que la plataforma se despliega por primera vez y no existe ningún usuario
+  Cuando la aplicación arranca
+  Entonces se crea una cuenta de Director con el correo definido en la configuración del servidor
+  Y esa persona recibe su enlace de activación
+```
+
+### HU-1.2 · Activar cuenta
+**Como** persona a la que le crearon una cuenta **quiero** activarla desde el correo que recibí, definiendo mi contraseña, **para** poder entrar a IGOR.
+
+- **Prioridad:** Must
+
+```gherkin
+Escenario: Activación correcta
+  Dado que recibí un enlace de activación vigente
+  Cuando lo abro y defino una contraseña que cumple la política
+  Entonces mi cuenta queda "Activa" con el rol que me asignaron
+  Y me lleva a iniciar sesión
+
+Escenario: Enlace vencido
+  Dado que mi enlace tiene más de 72 horas
+  Cuando lo abro
+  Entonces veo que venció y puedo pedir que me envíen uno nuevo
+
+Escenario: Contraseña débil
+  Dado que estoy activando mi cuenta
+  Cuando ingreso una contraseña de menos de 10 caracteres
+  Entonces el sistema la rechaza y me explica la política de contraseñas
+
+Escenario: Enlace reutilizado
+  Dado que ya activé mi cuenta
+  Cuando vuelvo a abrir el mismo enlace
+  Entonces el sistema me indica que el enlace ya fue usado
+```
+
+### HU-1.3 · Iniciar y cerrar sesión
+**Como** usuario con la cuenta activa **quiero** iniciar sesión con mi correo y contraseña **para** acceder a las funciones de mi rol.
 
 - **Prioridad:** Must
 
@@ -22,13 +84,18 @@ Que cada persona entre a IGOR de forma segura y vea solo lo que le corresponde a
 Escenario: Inicio de sesión correcto
   Dado que tengo una cuenta activa
   Cuando ingreso mi correo y contraseña correctos
-  Entonces entro a mi panel de inicio según mi rol
+  Entonces entro a mi panel de inicio (HU-1.4)
 
 Escenario: Credenciales incorrectas
   Dado que tengo una cuenta activa
   Cuando ingreso una contraseña incorrecta
   Entonces veo el mensaje "Correo o contraseña incorrectos"
   Y el mensaje no revela si el correo existe
+
+Escenario: Cuenta sin activar o desactivada
+  Dado que mi cuenta está "Pendiente de activación" o "Desactivada"
+  Cuando intento iniciar sesión
+  Entonces el sistema no me deja entrar y me dice qué hacer
 
 Escenario: Bloqueo temporal por intentos fallidos
   Dado que fallé el inicio de sesión 5 veces seguidas
@@ -42,35 +109,38 @@ Escenario: Cerrar sesión
   Y no puedo acceder a páginas protegidas sin iniciar sesión de nuevo
 ```
 
-### HU-1.2 · Activar cuenta por invitación
-**Como** contacto de una empresa cliente **quiero** activar mi cuenta desde la invitación que recibo por correo **para** entrar a IGOR sin depender de que alguien me dé una contraseña.
+### HU-1.4 · Panel de inicio según el rol
+**Como** usuario que acaba de iniciar sesión **quiero** llegar a un panel con el menú y los accesos de mi rol **para** saber qué puedo hacer y llegar rápido a cada módulo.
 
 - **Prioridad:** Must
 
+> En el Sprint 0 el panel es la **base** de la aplicación: el encabezado con mi nombre y rol, el menú lateral según el rol, la opción de cerrar sesión y un espacio de bienvenida. Cada módulo nuevo (clientes, solicitudes, proyectos…) agrega aquí su opción de menú y sus tarjetas de resumen cuando se construya.
+
 ```gherkin
-Escenario: Activación correcta
-  Dado que recibí una invitación vigente
-  Cuando abro el enlace y defino una contraseña que cumple la política
-  Entonces mi cuenta queda activa con el rol Cliente
-  Y quedo vinculado a mi empresa
+Escenario: Panel según el rol
+  Dado que inicié sesión como Supervisor
+  Cuando llego al panel
+  Entonces veo mi nombre, mi rol y solo las opciones de menú permitidas para Supervisor
 
-Escenario: Invitación vencida
-  Dado que mi invitación tiene más de 72 horas
-  Cuando abro el enlace
-  Entonces veo que la invitación venció y que debo pedir una nueva
+Escenario: Las opciones de otros roles no existen para mí
+  Dado que inicié sesión como Cliente
+  Cuando intento abrir directamente la dirección de una página del Director
+  Entonces el sistema me niega el acceso
+  Y la opción tampoco aparece en mi menú
 
-Escenario: Contraseña débil
-  Dado que estoy activando mi cuenta
-  Cuando ingreso una contraseña de menos de 10 caracteres
-  Entonces el sistema la rechaza y me explica la política de contraseñas
+Escenario: Sesión vencida
+  Dado que mi sesión venció por inactividad
+  Cuando hago cualquier acción en el panel
+  Entonces vuelvo a la pantalla de inicio de sesión
+  Y después de entrar regreso a la página donde estaba
 
-Escenario: Enlace reutilizado
-  Dado que ya activé mi cuenta con una invitación
-  Cuando vuelvo a abrir el mismo enlace
-  Entonces el sistema me indica que la invitación ya fue usada
+Escenario: Funciona en el celular
+  Dado que entro desde un celular
+  Cuando abro el panel
+  Entonces el menú se muestra plegable y el contenido se adapta a la pantalla
 ```
 
-### HU-1.3 · Recuperar contraseña
+### HU-1.5 · Recuperar contraseña
 **Como** usuario **quiero** restablecer mi contraseña por correo **para** recuperar el acceso si la olvido.
 
 - **Prioridad:** Must
@@ -87,18 +157,30 @@ Escenario: Restablecimiento correcto
   Cuando defino una nueva contraseña válida
   Entonces puedo iniciar sesión con ella
   Y el enlace deja de funcionar
+  Y se cierran las sesiones que tuviera abiertas en otros dispositivos
+
+Escenario: Enlace vencido
+  Dado que mi enlace de recuperación tiene más de 30 minutos
+  Cuando lo abro
+  Entonces veo que venció y puedo pedir uno nuevo
 ```
 
-### HU-1.4 · Gestionar usuarios internos
-**Como** Director **quiero** crear, editar y desactivar las cuentas de Trabajadores, Supervisores y Directores **para** controlar quién tiene acceso interno.
+### HU-1.6 · Administrar usuarios
+**Como** Director **quiero** ver, editar y desactivar las cuentas **para** controlar quién tiene acceso a IGOR.
 
 - **Prioridad:** Must
 
 ```gherkin
-Escenario: Crear usuario interno
+Escenario: Lista de usuarios
   Dado que soy Director
-  Cuando creo un usuario con nombre, correo y rol Supervisor
-  Entonces el usuario recibe una invitación por correo para activar su cuenta
+  Cuando abro la gestión de usuarios
+  Entonces veo todas las cuentas con su rol y su estado, y puedo filtrarlas por ambos
+
+Escenario: Cambiar rol
+  Dado que Juan es Trabajador
+  Cuando le cambio el rol a Supervisor
+  Entonces en su próximo inicio de sesión ve el menú de Supervisor
+  Y el cambio queda en el historial
 
 Escenario: Desactivar usuario
   Dado que un Trabajador dejó la empresa
@@ -106,13 +188,13 @@ Escenario: Desactivar usuario
   Entonces ya no puede iniciar sesión
   Y su historial y sus tareas se conservan
 
-Escenario: Acceso no autorizado
-  Dado que soy Supervisor
-  Cuando intento entrar a la gestión de usuarios
-  Entonces el sistema me niega el acceso
+Escenario: No me puedo desactivar a mí mismo
+  Dado que soy el único Director activo
+  Cuando intento desactivar mi propia cuenta o quitarme el rol
+  Entonces el sistema no lo permite
 ```
 
-### HU-1.5 · Editar mi perfil
+### HU-1.7 · Editar mi perfil
 **Como** usuario **quiero** actualizar mis datos y cambiar mi contraseña **para** mantener mi cuenta al día.
 
 - **Prioridad:** Should
@@ -158,7 +240,9 @@ Escenario: NIT duplicado
 ```
 
 ### HU-2.2 · Invitar contactos de un cliente
-**Como** Director **quiero** invitar por correo a los contactos de una empresa cliente **para** que puedan entrar a su portal.
+**Como** Director **quiero** invitar a los contactos de una empresa cliente desde su ficha **para** que entren a su portal ya vinculados a la empresa.
+
+> Reutiliza la creación de cuenta (HU-1.1) y la activación (HU-1.2): la cuenta se crea con rol Cliente y vinculada a la empresa.
 
 - **Prioridad:** Must
 

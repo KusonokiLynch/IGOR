@@ -71,6 +71,7 @@ function ConvertTo-Wiki([string[]]$cuerpo) {
         if ($codigo) { [void]$sb.AppendLine($l); continue }
         $w = $l -replace '\*\*(.+?)\*\*', '*$1*'
         $w = $w -replace '^- ', '* '
+        $w = $w -replace '^> ', 'bq. '
         [void]$sb.AppendLine($w)
     }
     return $sb.ToString().Trim()
@@ -98,8 +99,13 @@ function Invoke-Jira([string]$metodo, [string]$ruta, $cuerpo) {
 
 function Find-Issue([string]$ref) {
     $jql = [uri]::EscapeDataString("project = $Proyecto AND labels = `"ref-$ref`"")
-    $r = Invoke-Jira GET "/rest/api/3/search/jql?jql=$jql&fields=key&maxResults=1"
-    if ($r.issues.Count -gt 0) { return $r.issues[0].key }
+    $r = Invoke-Jira GET "/rest/api/3/search/jql?jql=$jql&fields=key&maxResults=10"
+    # El indice de busqueda de Jira puede ir atrasado tras cambiar etiquetas:
+    # se confirma leyendo cada issue directamente.
+    foreach ($i in $r.issues) {
+        $issue = Invoke-Jira GET "/rest/api/3/issue/$($i.key)?fields=labels"
+        if ($issue.fields.labels -contains "ref-$ref") { return $i.key }
+    }
     return $null
 }
 

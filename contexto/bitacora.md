@@ -1,0 +1,24 @@
+# Bitácora de IGOR
+
+Registro de avances y decisiones, del más reciente al más antiguo.
+
+## 2026-12-04
+- Fusionados el PR #1 (código por módulos) y el PR #2 (documentación). El último commit de la rama de docs (E1 replanteada y `contexto/`) no alcanzó a entrar y se recupera en la rama `chore/monorepo`.
+- **Monorepo:** el dueño eligió un solo repo con carpetas en lugar de varios repos o submódulos. El backend se mueve a `backend/`; `frontend/` se creará con React. Compila y pasan los 11 tests desde la nueva ubicación.
+- PR #3 cerrado: quedó reemplazado por el PR #4.
+- Sonar falló el PR #4 por duplicación 3,3 % (> 3 %): al mover el código, todo cuenta como nuevo, y casi toda la duplicación está en las plantillas Thymeleaf que se van a borrar. Se agrega `.sonarcloud.properties` con las rutas del monorepo y se excluyen las plantillas solo del cálculo de duplicación (motivo documentado en el archivo). Resultado: duplicación 0,7 %, **Quality Gate en verde**.
+- Jira conectado (proyecto IGOR, clave `SCRUM`). Se borraron los 4 issues de ejemplo.
+- Alcance decidido: **agencia con clientes externos**, tareas dentro del MVP, el cliente solo ve hitos, avance y entregables, aprobación en dos pasos (el Supervisor evalúa y el Director aprueba), **sin registro público**.
+- Backlog escrito en `docs/historias/backlog.md` y cargado a Jira con `scripts/jira-cargar-backlog.ps1`. Si se vuelve a correr, actualiza sin duplicar (etiqueta `ref-<ID>`).
+- **E1 replanteada** a pedido del dueño: se agregan **HU-1.1 Crear cuenta** (incluye cómo se crea el primer Director) y **HU-1.4 Panel de inicio según el rol**, que es la base sobre la que se monta todo lo demás. Las historias de E1 se renumeran.
+- **Sprint 0** armado con HU-1.1 a HU-1.5 (crear cuenta → activar → login → panel → recuperar contraseña). Meta del sprint definida en Jira.
+- Se crea esta carpeta `contexto/` para llevar el estado al día.
+- Se espera del dueño: el documento de requisitos no funcionales y los diagramas que se tenían.
+- El dueño pidió que la arquitectura se le **enseñe** paso a paso (es donde más falló el proyecto original).
+
+## 2026-12-02
+- Repo clonado y auditado. Hallazgos graves: credenciales en el historial público, cualquiera puede registrarse como DIRECTOR, sin autorización por rol, CSRF desactivado y borrados por GET, XSS en cronograma y documentos.
+- PR #1 (`chore/organizar-repo`): limpieza del repo (`.gitignore`, logs de la JVM, Maven wrapper), reorganización como **MVC por módulos** (`com.igor`) y borrado de 21 archivos de código muerto.
+- SonarQube Cloud (análisis automático) falló el PR por Reliability C: un `NullPointerException` real al editar un proyecto inexistente, una regex con backtracking y `now()` sin zona horaria. Corregidos y **Quality Gate en verde**.
+- Decisiones de stack: API REST + **React + TypeScript**, **PostgreSQL** desde cero, despliegue propuesto en Render + Neon + Vercel, Quality Gate con cobertura ≥ 90 % y duplicación < 1 %.
+- Documentación iniciada en `docs/`: visión y ADRs 0001 a 0005.

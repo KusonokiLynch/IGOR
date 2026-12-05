@@ -9,6 +9,7 @@
 | 05 · Calidad | Estrategia de tests, Quality Gate y Definition of Done | Pendiente |
 | [Backlog](historias/backlog.md) | 10 épicas, 41 historias y 6 tareas técnicas, sincronizadas con Jira | v1.2 |
 | [Rescate del IGOR original](legado/README.md) | Qué se rescata, corrige y descarta de los 4 trimestres de documentación | v1 |
+| [Lección 1 · Relaciones de la BD](aprendizaje/arquitectura/01-relaciones-bd.md) | Qué falló en las relaciones del modelo original y cómo se corrige | Notas para retomar |
 
 ## Decisiones de arquitectura (ADR)
 

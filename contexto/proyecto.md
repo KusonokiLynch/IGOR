@@ -70,4 +70,5 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 - 🔴 **`main` falla el Quality Gate** desde la fusión del PR #4: al cambiar de ruta, todo el código heredado cuenta como "nuevo" (Fiabilidad C por accesibilidad en plantillas Thymeleaf y 8 hotspots sin revisar). Solución en SonarCloud: mover el punto de partida del código nuevo a `da1dd7d` y marcar los hotspots como *Acknowledged* (no *Safe*: son riesgos reales que se corrigen en T-10.3). Hace falta un token de Sonar o que el dueño lo haga en la web.
 - 🟡 SonarQube Cloud usa el análisis automático y el gate por defecto ("Sonar way"), sin cobertura. Para exigir 90 % hay que pasar el análisis a CI (T-10.1).
 - 🟡 Elegir la librería de componentes de React (candidatas: MUI y Mantine).
+- 🟡 Base de datos para desarrollo local (se decide al arrancar T-10.2): instalar Docker Desktop y levantar Postgres con docker-compose, o usar una rama de desarrollo de Neon. Neon se crea en la **cuenta propia del dueño** y en la misma región que Render.
 - 🟡 Render sigue apuntando a la raíz del repo: después de fusionar el monorepo hay que cambiar su **Root Directory** a `backend`.

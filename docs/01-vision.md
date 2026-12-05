@@ -1,6 +1,6 @@
 # 01 · Visión del producto
 
-> **Estado:** v0.2 — preguntas de alcance resueltas con el dueño del producto (2026-12-04).
+> **Estado:** v0.3 — preguntas de alcance resueltas (2026-12-04); riesgos y criterios de éxito rescatados del acta original.
 
 ## 1. El problema
 
@@ -63,6 +63,7 @@ En cada etapa queda un **historial** de quién hizo qué y cuándo, y los **KPI*
 - Integración con Gmail o calendarios
 - App móvil
 - Varias empresas en la misma instalación (multi-tenant)
+- Traducción a otros idiomas (solo español en el MVP)
 
 ## 5. Qué se conserva del IGOR original
 
@@ -99,3 +100,21 @@ En cada etapa queda un **historial** de quién hizo qué y cuándo, y los **KPI*
 | ¿Qué ve el cliente? | **Solo hitos, porcentaje de avance y entregables.** Las tareas internas no se le muestran. |
 | ¿Quién convierte una solicitud en proyecto? | **Dos pasos:** el Supervisor evalúa y recomienda, y el Director aprueba. |
 | ¿Registro público? | **No.** Las cuentas de cliente se crean por invitación del Director. |
+
+## 9. Riesgos
+
+Rescatados del acta de constitución del IGOR original y reescritos para el contexto actual.
+
+| Riesgo | Mitigación |
+|--------|------------|
+| Poca disponibilidad del único desarrollador (en el original: "carga académica") | Sprints cortos y backlog priorizado (Must, Should, Could) |
+| Cambios de alcance (en el original: "cambios frecuentes de requisitos") | Visión congelada para el MVP; cada cambio de fondo queda en un ADR |
+| Límites de los planes gratuitos: arranque en frío de Render, cómputo y almacenamiento de Neon | ADR 0004, estado de "conectando" en el frontend, límite de tamaño de archivos |
+| Curva de aprendizaje de React y de arquitectura | Guías en `docs/aprendizaje/` y lecciones por decisión |
+| El Quality Gate exigente frena el avance | Tests desde la primera historia y componentes compartidos |
+
+## 10. Criterios de éxito del proyecto
+
+- MVP desplegado con las historias *Must* de E1 a E6 cumplidas.
+- Quality Gate de SonarQube en verde en `main`.
+- Cero defectos bloqueantes abiertos.

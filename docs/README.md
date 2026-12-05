@@ -2,12 +2,13 @@
 
 | Documento | Contenido | Estado |
 |-----------|-----------|--------|
-| [01 · Visión](01-vision.md) | Problema, propuesta, roles y alcance del MVP | v0.2 |
-| 02 · Requisitos | Requisitos funcionales y no funcionales | Pendiente |
-| 03 · Dominio | Entidades, estados y modelo de datos | Pendiente |
+| [01 · Visión](01-vision.md) | Problema, propuesta, roles, alcance del MVP, riesgos | v0.3 |
+| [02 · Requisitos](02-requisitos.md) | Funcionales (resumen), 33 no funcionales medibles y matriz de autorización | Borrador v0.1 |
+| [03 · Dominio](03-dominio.md) | Glosario, reglas del negocio, ciclos de vida y modelo entidad-relación | Borrador v0.1 |
 | 04 · Arquitectura | Contenedores, stack y despliegue | Pendiente |
 | 05 · Calidad | Estrategia de tests, Quality Gate y Definition of Done | Pendiente |
 | [Backlog](historias/backlog.md) | 10 épicas, 39 historias y 6 tareas técnicas, sincronizadas con Jira | v1.1 |
+| [Rescate del IGOR original](legado/README.md) | Qué se rescata, corrige y descarta de los 4 trimestres de documentación | v1 |
 
 ## Decisiones de arquitectura (ADR)
 

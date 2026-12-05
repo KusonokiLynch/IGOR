@@ -3,6 +3,8 @@
 Registro de avances y decisiones, del más reciente al más antiguo.
 
 ## 2026-12-04
+- **Rescate de `CU/`** (4 trimestres del original, ~75 archivos): 3 agentes en paralelo analizaron documentos, modelos UML/datos y arquitectura/UI. Resultado en `docs/legado/`. Diagnóstico: documentación, diagramas y app describían tres sistemas distintos (SQL Server vs MySQL vs MongoDB, 4 roles vs 3). `CU/` sigue fuera de git porque tiene datos personales reales y contraseñas.
+- Con el rescate se escriben **02-requisitos** (33 RNF medibles + matriz rol × acción × alcance) y **03-dominio** (glosario, 12 reglas del negocio, ciclos de vida, ER de 19 tablas). La visión pasa a v0.3 con riesgos y criterios de éxito.
 - PR #4 (monorepo) fusionado. Sonar falla en `main` (ver pendientes en proyecto.md): el código heredado cuenta como nuevo por el cambio de ruta. Los 8 hotspots son reales: CSRF desactivado, subidas de 50 MB, CORS abierto en 2 controllers y 3 `printStackTrace`.
 - Render: con Root Directory = `backend` la imagen **se construye y la app arranca** (el monorepo funciona en Render). La app vieja cae al conectar a MongoDB: `Failed looking up SRV record for cluster0.mcejn1r` → el DNS no encuentra el cluster, **casi seguro fue eliminado** (pendiente confirmarlo con su dueño). No es un problema de configuración ni de código. Decidido: queda caída hasta el backend nuevo, y **todo lo de despliegue (Neon, Render) queda en pausa hasta revisar los diagramas** que enviará el dueño.
 - Fusionados el PR #1 (código por módulos) y el PR #2 (documentación). El último commit de la rama de docs (E1 replanteada y `contexto/`) no alcanzó a entrar y se recupera en la rama `chore/monorepo`.

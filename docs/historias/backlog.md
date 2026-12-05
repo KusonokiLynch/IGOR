@@ -21,7 +21,7 @@ Que cada persona entre a IGOR de forma segura y llegue a un panel con lo que le 
 ```gherkin
 Escenario: Crear cuenta
   Dado que soy Director
-  Cuando creo una cuenta con nombre, correo y rol (Cliente, Trabajador, Supervisor o Director)
+  Cuando creo una cuenta con nombre, correo, tipo y número de documento (CC, CE, NIT o pasaporte) y rol (Cliente, Trabajador, Supervisor o Director)
   Entonces la cuenta queda en estado "Pendiente de activación"
   Y la persona recibe un correo con un enlace de activación válido por 72 horas
 
@@ -184,9 +184,14 @@ Escenario: Cambiar rol
 
 Escenario: Desactivar usuario
   Dado que un Trabajador dejó la empresa
-  Cuando desactivo su cuenta
+  Cuando desactivo su cuenta y confirmo la acción en el aviso que explica sus efectos
   Entonces ya no puede iniciar sesión
   Y su historial y sus tareas se conservan
+
+Escenario: Cancelar la desactivación
+  Dado que el sistema me pide confirmar la desactivación de una cuenta
+  Cuando cancelo
+  Entonces la cuenta sigue activa y no se registra ningún cambio
 
 Escenario: No me puedo desactivar a mí mismo
   Dado que soy el único Director activo
@@ -395,7 +400,7 @@ Escenario: Aprobación
 
 Escenario: Rechazo del Director
   Dado que una solicitud está "Recomendada"
-  Cuando la rechazo con una justificación
+  Cuando la rechazo con una justificación y confirmo la acción
   Entonces pasa a "Rechazada" y el cliente ve el motivo
 
 Escenario: Solo solicitudes recomendadas
@@ -534,7 +539,31 @@ Escenario: Cierre con pendientes
 Escenario: Cancelar
   Dado que un proyecto está en curso
   Cuando lo cancelo
-  Entonces el sistema me exige un motivo y avisa al cliente
+  Entonces el sistema me exige un motivo y una confirmación que explica que la cancelación no se puede deshacer
+  Y avisa al cliente
+```
+
+### HU-4.8 · Calendario de hitos
+**Como** Director o Supervisor **quiero** ver en un calendario los hitos de todos los proyectos **para** anticipar las semanas con más entregas y detectar atrasos.
+
+- **Prioridad:** Could
+
+```gherkin
+Escenario: Vista de calendario
+  Dado que hay proyectos en curso con hitos
+  Cuando abro el calendario de hitos
+  Entonces veo cada hito en su fecha objetivo con el nombre del proyecto
+  Y los hitos atrasados aparecen marcados
+
+Escenario: Filtro por responsable
+  Dado que soy Director
+  Cuando filtro el calendario por un Supervisor
+  Entonces solo veo los hitos de los proyectos de ese Supervisor
+
+Escenario: Alcance del Supervisor
+  Dado que soy Supervisor
+  Cuando abro el calendario
+  Entonces por defecto veo los hitos de los proyectos donde soy responsable
 ```
 
 ---
@@ -741,6 +770,23 @@ Escenario: Vista del cliente
   Entonces solo veo los eventos visibles para el cliente: hitos, entregables y cambios de estado
 ```
 
+### HU-7.3 · Actividad de un usuario
+**Como** Director **quiero** ver todo lo que hizo una persona en IGOR **para** auditar su actividad cuando haga falta.
+
+- **Prioridad:** Could
+
+```gherkin
+Escenario: Actividad por usuario
+  Dado que soy Director
+  Cuando abro la actividad de Juan y elijo un rango de fechas
+  Entonces veo todos los eventos de historial donde Juan es el actor, del más reciente al más antiguo
+
+Escenario: Solo el Director
+  Dado que soy Supervisor
+  Cuando intento ver la actividad de otro usuario
+  Entonces el sistema me niega el acceso
+```
+
 ---
 
 ## E8 · Reportes y KPI
@@ -767,6 +813,12 @@ Escenario: Sin datos
   Dado que en el periodo elegido no hay proyectos
   Cuando veo el panel
   Entonces cada KPI muestra "Sin datos en este periodo" en lugar de 0
+
+Escenario: Metas por KPI (Could)
+  Dado que definí la meta "90 % de proyectos a tiempo"
+  Cuando el KPI del periodo es 82 %
+  Entonces el indicador se muestra en rojo junto a su meta
+  Y cuando alcanza o supera la meta se muestra en verde
 ```
 
 ### HU-8.2 · Panel del Supervisor

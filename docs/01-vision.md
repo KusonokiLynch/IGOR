@@ -20,7 +20,7 @@ flowchart LR
     A[Solicitud<br/>del cliente] --> B[Evaluación<br/>de viabilidad]
     B -->|aprobada| C[Proyecto]
     B -->|rechazada| X[Cerrada con<br/>justificación]
-    C --> D[Planificación<br/>hitos, recursos, equipo]
+    C --> D[Planificación<br/>hitos, tareas, equipo]
     D --> E[Ejecución<br/>tareas y entregables]
     E --> F[Revisión del cliente]
     F -->|cambios| E
@@ -35,7 +35,7 @@ En cada etapa queda un **historial** de quién hizo qué y cuándo, y los **KPI*
 |-----|----------|------------------|
 | **Cliente** | La persona de la empresa que encarga el trabajo | Crea solicitudes, sigue el avance de sus proyectos, revisa y aprueba entregables, comenta |
 | **Trabajador** | Desarrollador, diseñador, analista | Ve sus tareas, registra avances, sube entregables |
-| **Supervisor** | Líder técnico o jefe de proyecto | Evalúa solicitudes, planifica proyectos, asigna equipo y recursos, revisa entregables antes de que los vea el cliente |
+| **Supervisor** | Líder técnico o jefe de proyecto | Evalúa solicitudes, planifica proyectos, asigna el equipo, revisa entregables antes de que los vea el cliente |
 | **Director** | Gerente o dueño de la empresa | Administra usuarios y clientes, aprueba los proyectos evaluados, ve reportes y KPI de toda la operación |
 
 > **No hay registro público abierto.** Un Director crea la empresa cliente e invita a sus contactos por correo; cada contacto activa su cuenta desde la invitación y queda con rol Cliente. Los roles internos (Trabajador, Supervisor y Director) también los asigna un Director. Así nadie puede crearse una cuenta con permisos que no le corresponden.
@@ -64,6 +64,7 @@ En cada etapa queda un **historial** de quién hizo qué y cuándo, y los **KPI*
 - App móvil
 - Varias empresas en la misma instalación (multi-tenant)
 - Traducción a otros idiomas (solo español en el MVP)
+- Recursos materiales con cantidad (licencias, ambientes, equipos)
 
 ## 5. Qué se conserva del IGOR original
 
@@ -73,7 +74,7 @@ En cada etapa queda un **historial** de quién hizo qué y cuándo, y los **KPI*
 | KPI registrados a mano | **KPI calculados** a partir de los datos reales |
 | Documentación y documentos (dos módulos que se cruzaban) | Un único módulo de **Entregables** con versiones |
 | Cronograma (eventos) | **Hitos y tareas** del proyecto |
-| Recursos | **Equipo y recursos asignados** al proyecto |
+| Recursos | **Equipo asignado** al proyecto (los recursos materiales quedan fuera del MVP) |
 | Historial de cambios | **Historial automático** (auditoría) |
 | Reportes PDF | **Reportes** con KPI y PDF |
 | 4 roles | Los mismos 4, con responsabilidades bien separadas |

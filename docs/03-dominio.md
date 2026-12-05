@@ -114,14 +114,13 @@ Criterios:
 | `comentario` | Hilos de conversación en solicitudes y entregables | "Añadir comentarios" |
 | `archivo` | Metadatos de los archivos subidos | Documento, Evidencias |
 | `comentario_adjunto` | Archivos adjuntos a un comentario | HU-3.5 |
-| `proyecto` | Proyectos, con código legible `PRY-0001` | Proyecto (serialProyecto → código) |
+| `proyecto` | Proyectos | Proyecto |
 | `miembro_proyecto` | Equipo del proyecto (tabla puente) | Reemplaza ZonaTrabajo |
 | `hito` | Etapas del proyecto | Cronograma |
 | `tarea` | Trabajo interno por hito | Tarea |
 | `entregable` | Resultados que se entregan al cliente | Documento / Documentación |
 | `version_entregable` | Versiones de cada entregable | Versión |
 | `revision_entregable` | Revisiones internas y del cliente | Nuevo (KPI "rondas de revisión") |
-| `recurso`, `proyecto_recurso` | Recursos no humanos con cantidad — **pendiente de decisión** | Modelo relacional 03 |
 | `evento_historial` | Auditoría inmutable (solo `INSERT`) | "Historial de cambios" |
 | `notificacion` | Avisos en la app y estado del correo | "Notifica a los usuarios" |
 | `preferencia_notificacion` | Qué avisos llegan por correo (*Could*) | Nuevo (HU-9.3) |
@@ -163,8 +162,6 @@ erDiagram
     USUARIO ||--o{ COMENTARIO : "escribe"
     COMENTARIO ||--o{ COMENTARIO_ADJUNTO : "adjunta"
     ARCHIVO ||--o{ COMENTARIO_ADJUNTO : "es"
-    PROYECTO ||--o{ PROYECTO_RECURSO : "usa"
-    RECURSO ||--o{ PROYECTO_RECURSO : "asignado"
     PROYECTO |o--o{ EVENTO_HISTORIAL : "registra"
     USUARIO ||--o{ EVENTO_HISTORIAL : "actor"
     USUARIO ||--o{ NOTIFICACION : "recibe"
@@ -224,7 +221,6 @@ erDiagram
     }
     PROYECTO {
         bigint id PK
-        varchar codigo UK "PRY-0001"
         bigint solicitud_id FK "UNIQUE"
         bigint empresa_cliente_id FK
         bigint responsable_id FK
@@ -312,21 +308,6 @@ erDiagram
         bigint comentario_id PK, FK
         bigint archivo_id PK, FK
     }
-    RECURSO {
-        bigint id PK
-        varchar codigo UK
-        varchar nombre
-        varchar tipo
-        int cantidad_total
-        varchar estado
-    }
-    PROYECTO_RECURSO {
-        bigint proyecto_id PK, FK
-        bigint recurso_id PK, FK
-        int cantidad
-        date desde
-        date hasta
-    }
     EVENTO_HISTORIAL {
         bigint id PK
         bigint actor_id FK
@@ -362,16 +343,16 @@ erDiagram
 | Original | Nuevo | Por qué |
 |---|---|---|
 | Roles como subclases o tablas separadas | `rol` como columna de `usuario` | El rol de una persona puede cambiar (HU-1.6); con herencia sería imposible sin borrar y recrear |
-| "Serial del proyecto" pedido para entrar | `codigo` solo para mostrar | La autorización va por rol y pertenencia, no por conocer un código |
+| "Serial del proyecto" pedido para entrar | Se elimina | La autorización va por rol y pertenencia, no por conocer un código |
 | KPI en una tabla, digitados | Vistas SQL | Un valor derivado guardado a mano termina contradiciendo los datos reales |
 | Acciones de cada rol como columnas (`GestionarKPI LIST`) | Matriz de autorización en [02-requisitos](02-requisitos.md) | Los permisos no son datos del modelo |
-| Listas dentro de columnas | Tablas puente (`miembro_proyecto`, `proyecto_recurso`) | Primera forma normal; claves foráneas que la BD puede validar |
+| Listas dentro de columnas | Tablas puente (`miembro_proyecto`, `comentario_adjunto`) | Primera forma normal; claves foráneas que la BD puede validar |
 | La misma relación usuario–proyecto guardada en 3 sitios (app construida) | Una sola tabla `miembro_proyecto` | Una sola fuente de verdad |
 | Borrado de proyectos | Estado `CANCELADO` con motivo | Se conserva el historial |
 
 ## 6. Pendiente de decidir
 
 - **Prioridad** en solicitud, proyecto y tarea (recomendado). Ya está prevista en el modelo (`prioridad_cliente`, `prioridad`).
-- **Recursos no humanos** (`recurso`, `proyecto_recurso`): agregarlos al backlog o quitarlos de la visión.
-- **Tipo y número de documento de identidad** del usuario: útil en Colombia, pero ninguna historia lo pide.
+- ~~Recursos no humanos~~ → **decidido (2026-12-04): fuera del MVP**. El diseño del modelo relacional 03 del original queda como referencia en [informe-modelos](legado/informe-modelos.md).
+- ~~Documento de identidad~~ → **decidido: se incluye** (tipo y número en HU-1.1).
 - **Almacenamiento de los archivos**: el disco de Render se borra en cada despliegue; se decide con un ADR antes de E6.

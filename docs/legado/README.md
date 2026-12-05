@@ -32,14 +32,14 @@ Los diagramas se hicieron **para entregarlos**, no para guiar la construcción. 
 ## 2. Qué se rescata y a dónde va
 
 | Del original | Se rescata | Cómo se mejora | Destino |
-|---|---|---|---|
+|---|---|---|---|---|
 | Acta: "plataforma responsiva y segura", "seguridad por roles", "interfaz intuitiva", "sin errores críticos" | La intención | Se convierte en requisitos no funcionales **medibles** | [02-requisitos](../02-requisitos.md) §3 |
 | 23 requisitos no funcionales implícitos (acta, historias T3, casos de uso, HU-16) | Todos | Cada uno con criterio verificable | [02-requisitos](../02-requisitos.md) §3 |
 | `Roles y Permisos.txt` + permisos con colores en el diagrama de componentes | La idea de una matriz de permisos | Matriz **rol × acción × alcance**, aplicada en el backend y probada con tests. Se corrige el fallo: el cliente podía leer las tablas de **todos** los usuarios, contraseñas incluidas | [02-requisitos](../02-requisitos.md) §4 |
 | Empresa 1:N Cliente (MER) | La relación | Empresa cliente con sus contactos (usuarios de rol Cliente) | [03-dominio](../03-dominio.md) |
 | Modelo relacional 03 (tablas puente con cantidad) | Proyecto–Recurso con cantidad | Tabla `proyecto_recurso` | [03-dominio](../03-dominio.md) |
 | Clases: Proyecto, Tarea, Documento, Versión | Las entidades | Proyecto → Hito → Tarea; Entregable con versiones y revisiones | [03-dominio](../03-dominio.md) |
-| "Serial del proyecto" | Un identificador legible | `PRY-0001`, **solo para mostrar**. Ya no sirve como credencial para entrar a un proyecto | [03-dominio](../03-dominio.md) |
+| "Serial del proyecto" | Nada (se decidió no agregar un código de proyecto) | Ya no sirve como credencial: el acceso va por rol y pertenencia al proyecto | [03-dominio](../03-dominio.md) |
 | Diagramas de actividad: "registra cambios → notifica" | El patrón | Eventos de dominio de Spring: Historial y Notificaciones escuchan, nadie los llama directamente | [04-arquitectura] (pendiente) |
 | Patrones.docx: bus de eventos | La idea | La misma de arriba, con nombre y fundamento | [04-arquitectura] (pendiente) |
 | Wireframes: portal del cliente, ficha del proyecto, línea de avances aprobada por el supervisor | El enfoque | Panel del cliente con hitos, avance y entregables (HU-4.5) | Frontend (T-10.4) |
@@ -83,21 +83,22 @@ Ordenadas de mayor a menor impacto. Son la base del plan de aprendizaje en `docs
 
 ## 5. Huecos que el rescate encontró en el backlog nuevo
 
-El material viejo tenía ideas que la visión o el backlog actuales **no cubren**. Requieren decisión del dueño del producto antes de agregarse:
+El material viejo tenía ideas que la visión o el backlog actuales **no cubren**. Decisiones del dueño del producto (2026-12-04):
 
-| # | Idea | Origen | Propuesta |
-|---|---|---|---|
-| 1 | **Prioridad** en solicitud, proyecto y tarea | RF07, RF29, todos los modelos | El cliente indica la urgencia y el Supervisor fija la prioridad; las bandejas ordenan por prioridad. *Recomendado* |
-| 2 | **Recursos que no son personas** (licencias, ambientes, equipos) | Clases, MER, modelo relacional 03 | La visión los promete y ninguna historia los cubre: o se agrega HU-4.7, o se corrige la visión |
-| 3 | **Solicitud de cambio** sobre un proyecto en curso | RF09, casos de uso de Proyectos | HU-3.8, con el mismo flujo de evaluación y aprobación |
-| 4 | **Evidencia y comentario** al enviar una tarea a revisión | RF11, RF18, `Tarea.evidencias` | Agregado a HU-5.3 |
-| 5 | **Motivo** obligatorio al pausar, cancelar o rechazar | HU-008 del T3 | Se guarda en el historial |
-| 6 | **Calendario de hitos** de todos los proyectos | HU-18 "cronograma general" | HU-4.8 para Director y Supervisor (*Could*) |
-| 7 | **Código legible del proyecto** (PRY-0001) | serialProyecto | Agregado a HU-3.6 |
-| 8 | **Prueba de carga** básica | HU-16 | Tarea T-10.7 con k6 |
-| 9 | **Metas por KPI** (semáforo verde/rojo) | "Asignar objetivos" | Agregado a HU-8.1 (*Could*) |
-| 10 | **Confirmación** antes de acciones destructivas | 7 historias del T3 | Escenarios en HU-1.6, HU-3.6 y HU-4.6 |
-| 11 | **Actividad por usuario** para el Director | HU-0038 | Filtro en el historial (*Could*) |
+| # | Idea | Origen | Propuesta | Decisión |
+|---|---|---|---|---|
+| 1 | **Prioridad** en solicitud, proyecto y tarea | RF07, RF29, todos los modelos | El cliente indica la urgencia y el Supervisor fija la prioridad; las bandejas ordenan por prioridad. *Recomendado* | ⏳ Pendiente |
+| 2 | **Recursos que no son personas** (licencias, ambientes, equipos) | Clases, MER, modelo relacional 03 | La visión los promete y ninguna historia los cubre: o se agrega HU-4.7, o se corrige la visión | ❌ Fuera del MVP; se corrige la visión |
+| 3 | **Solicitud de cambio** sobre un proyecto en curso | RF09, casos de uso de Proyectos | HU-3.8, con el mismo flujo de evaluación y aprobación | ⏳ Pendiente |
+| 4 | **Evidencia y comentario** al enviar una tarea a revisión | RF11, RF18, `Tarea.evidencias` | Agregado a HU-5.3 | ⏳ Pendiente |
+| 5 | **Motivo** obligatorio al pausar, cancelar o rechazar | HU-008 del T3 | Se guarda en el historial | ⏳ Pendiente |
+| 6 | **Calendario de hitos** de todos los proyectos | HU-18 "cronograma general" | HU-4.8 para Director y Supervisor (*Could*) | ✅ HU-4.8 |
+| 7 | **Código legible del proyecto** (PRY-0001) | serialProyecto | Agregarlo a HU-3.6 | ❌ No se agrega |
+| 8 | **Prueba de carga** básica | HU-16 | Tarea T-10.7 con k6 | ❌ Sin tarea propia; el RNF se revisa al cerrar el MVP |
+| 9 | **Metas por KPI** (semáforo verde/rojo) | "Asignar objetivos" | Agregarlo a HU-8.1 (*Could*) | ✅ Escenario en HU-8.1 |
+| 10 | **Confirmación** antes de acciones destructivas | 7 historias del T3 | Escenarios en HU-1.6, HU-3.6 y HU-4.6 | ✅ HU-1.6, HU-3.6, HU-4.6 |
+| 11 | **Actividad por usuario** para el Director | HU-0038 | Filtro en el historial (*Could*) | ✅ HU-7.3 |
+| 12 | **Documento de identidad** (tipo y número) | Usuario en todos los modelos | Campos en la cuenta | ✅ HU-1.1 |
 
 ## 6. Decisión técnica pendiente que dejó el rescate
 

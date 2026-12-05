@@ -57,7 +57,7 @@
 
 | ID | Requisito | Cómo se verifica | Origen |
 |---|---|---|---|
-| RNF-REN-01 | Con 50 usuarios concurrentes, el percentil 95 de respuesta es menor de 500 ms en lecturas y de 1 s en escrituras (con el servidor ya despierto). | Prueba de carga con k6 antes de entregar el MVP | HU-16 raíz ("pruebas de carga y estrés") |
+| RNF-REN-01 | Con 50 usuarios concurrentes, el percentil 95 de respuesta es menor de 500 ms en lecturas y de 1 s en escrituras (con el servidor ya despierto). | Prueba de carga antes de entregar el MVP (sin tarea propia en el backlog por decisión del 2026-12-04; se revisa al cerrar el MVP) | HU-16 raíz ("pruebas de carga y estrés") |
 | RNF-REN-02 | Los intentos de login fallidos no degradan el servicio para los demás usuarios. | Escenario de la prueba de carga | HU-16 raíz |
 | RNF-REN-03 | Los listados están paginados (máximo 50 elementos por página). | Revisión de la API | Nuevo |
 | RNF-DIS-01 | Disponibilidad "best effort" del plan gratuito, documentada. Cuando la API está despertando (30–60 s en Render), el frontend muestra "Conectando con el servidor…" en vez de una pantalla en blanco. | Prueba manual con la API dormida | HU-001, 002, 004 y 006 del T3 ("plataforma no disponible") |
@@ -124,7 +124,9 @@
 | Entregables · ver y descargar | Su empresa (solo publicados o aprobados) | Asignados | Asignados | Todos |
 | Entregables · aprobar o pedir cambios | Su empresa | — | — | — |
 | Historial · ver | Su empresa (solo eventos visibles al cliente) | — | Asignados | Todos |
+| Historial · actividad de un usuario (HU-7.3) | — | — | — | Todos |
 | Historial · modificar o borrar | — | — | — | — (nadie) |
+| Calendario de hitos (HU-4.8) | — | — | Asignados (por defecto) | Todos |
 | KPI · panel general | — | — | — | Todos |
 | KPI · panel de sus proyectos | — | — | Asignados | Todos |
 | Reporte PDF de proyecto | Su empresa (sin datos internos) | — | Asignados | Todos |

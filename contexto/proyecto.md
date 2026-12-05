@@ -72,6 +72,7 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 - 🟡 SonarQube Cloud usa el análisis automático y el gate por defecto ("Sonar way"), sin cobertura. Para exigir 90 % hay que pasar el análisis a CI (T-10.1).
 - 🟡 Huecos del backlog del rescate: **decididos 7 de 12** (calendario HU-4.8, actividad HU-7.3, metas KPI, confirmaciones, documento de identidad; recursos materiales y código PRY fuera). **Pendientes:** prioridad, solicitud de cambio, evidencia en tareas, motivo obligatorio. Ver `docs/legado/README.md` §5.
 - 🟡 **ADR 0006 propuesto:** archivos de entregables en Cloudflare R2 (el disco de Render se borra y Neon tiene 1 GB). Falta la aprobación del dueño. Antes de E6.
+- 📌 **Para retomar:** lección 1 de arquitectura (relaciones de la BD) en `docs/aprendizaje/arquitectura/01-relaciones-bd.md`; falta convertirla en lección paso a paso (de diagrama de clases a tablas).
 - 🟡 Elegir la librería de componentes de React (candidatas: MUI y Mantine).
 - 🟡 Base de datos para desarrollo local (se decide al arrancar T-10.2): instalar Docker Desktop y levantar Postgres con docker-compose, o usar una rama de desarrollo de Neon. Neon se crea en la **cuenta propia del dueño** y en la misma región que Render.
 - 🟡 Render sigue apuntando a la raíz del repo: después de fusionar el monorepo hay que cambiar su **Root Directory** a `backend`.

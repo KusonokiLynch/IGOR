@@ -3,6 +3,7 @@
 Registro de avances y decisiones, del más reciente al más antiguo.
 
 ## 2026-12-04
+- PR #5 revisado: sigue abierto (sin conflictos, Sonar del PR en verde); `main` sigue en rojo hasta fusionarlo. Se guardan las notas sobre las relaciones de la BD del original como lección 1 de arquitectura.
 - Sonar: con el token se confirmó que el código nuevo se define como "previous version". Se declara `sonar.projectVersion=0.1.0` para que el código heredado quede como línea base. Los hotspots no se marcan: SonarQube Cloud solo ofrece FIXED o SAFE y ninguno es verdad.
 - ADR 0006 propuesto: archivos de entregables en **Cloudflare R2** (10 GB gratis, descargas gratis, API S3) detrás de una interfaz propia. Se descartan el disco de Render (efímero en el plan gratuito) y guardarlos en Neon (1 GB por proyecto).
 - **Rescate de `CU/`** (4 trimestres del original, ~75 archivos): 3 agentes en paralelo analizaron documentos, modelos UML/datos y arquitectura/UI. Resultado en `docs/legado/`. Diagnóstico: documentación, diagramas y app describían tres sistemas distintos (SQL Server vs MySQL vs MongoDB, 4 roles vs 3). `CU/` sigue fuera de git porque tiene datos personales reales y contraseñas.

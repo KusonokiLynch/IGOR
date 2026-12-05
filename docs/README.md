@@ -19,6 +19,7 @@
 | [0003](decisiones/0003-postgresql.md) | PostgreSQL en lugar de MongoDB | Aceptada |
 | [0004](decisiones/0004-despliegue.md) | Render + Neon + Vercel | Propuesta |
 | [0005](decisiones/0005-quality-gate.md) | Quality Gate: cobertura ≥ 90 %, duplicación < 1 % | Aceptada |
+| [0006](decisiones/0006-almacenamiento-archivos.md) | Archivos de entregables en Cloudflare R2 (compatible con S3) | Propuesta |
 
 ## Jira
 

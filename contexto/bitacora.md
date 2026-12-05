@@ -3,6 +3,8 @@
 Registro de avances y decisiones, del más reciente al más antiguo.
 
 ## 2026-12-04
+- Sonar: con el token se confirmó que el código nuevo se define como "previous version". Se declara `sonar.projectVersion=0.1.0` para que el código heredado quede como línea base. Los hotspots no se marcan: SonarQube Cloud solo ofrece FIXED o SAFE y ninguno es verdad.
+- ADR 0006 propuesto: archivos de entregables en **Cloudflare R2** (10 GB gratis, descargas gratis, API S3) detrás de una interfaz propia. Se descartan el disco de Render (efímero en el plan gratuito) y guardarlos en Neon (1 GB por proyecto).
 - **Rescate de `CU/`** (4 trimestres del original, ~75 archivos): 3 agentes en paralelo analizaron documentos, modelos UML/datos y arquitectura/UI. Resultado en `docs/legado/`. Diagnóstico: documentación, diagramas y app describían tres sistemas distintos (SQL Server vs MySQL vs MongoDB, 4 roles vs 3). `CU/` sigue fuera de git porque tiene datos personales reales y contraseñas.
 - Con el rescate se escriben **02-requisitos** (33 RNF medibles + matriz rol × acción × alcance) y **03-dominio** (glosario, 12 reglas del negocio, ciclos de vida, ER de 19 tablas). La visión pasa a v0.3 con riesgos y criterios de éxito.
 - Decisiones sobre los huecos del rescate: se agregan HU-4.8 (calendario de hitos, SCRUM-61), HU-7.3 (actividad de un usuario, SCRUM-62), metas por KPI en HU-8.1, confirmaciones en HU-1.6/3.6/4.6 y documento de identidad en HU-1.1. Los recursos materiales salen de la visión, no se agrega código de proyecto ni tarea de prueba de carga. Quedan pendientes 4 (prioridad, solicitud de cambio, evidencia en tareas, motivo obligatorio).

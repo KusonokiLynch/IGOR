@@ -39,7 +39,7 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 |------|-----------|--------|
 | `chore/organizar-repo` | Limpieza del repo, código por módulos (`com.igor`) y bugs de Sonar | ✅ Fusionada (PR #1) |
 | `docs/documentacion-inicial` | Visión, ADRs, backlog y script de Jira | ✅ Fusionada (PR #2) |
-| `chore/monorepo` | Backend movido a `backend/`, README de monorepo, E1 replanteada y `contexto/` | PR #4 abierto, **Quality Gate OK**. Antes de fusionar: en Render suspender el servicio viejo o apagar Auto-Deploy |
+| `chore/monorepo` | Backend movido a `backend/`, README de monorepo, E1 replanteada y `contexto/` | ✅ Fusionada (PR #4) |
 ## Sprint actual
 **Sprint 0** (2026-12-03 → 2026-12-17)
 **Meta:** una persona puede recibir su cuenta, activarla, iniciar sesión, recuperar su contraseña y llegar a un panel según su rol.
@@ -57,16 +57,21 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 ## Documentación
 | Documento | Estado |
 |-----------|--------|
-| 01 · Visión | v0.2 ✅ |
-| 02 · Requisitos (funcionales y no funcionales) | ⏳ Esperando el documento de requisitos no funcionales y los diagramas anteriores |
-| 03 · Dominio | Pendiente |
+| 01 · Visión | v0.3 ✅ (con riesgos) |
+| 02 · Requisitos | Borrador v0.1 ✅ (33 RNF medibles + matriz de autorización) |
+| 03 · Dominio | Borrador v0.1 ✅ (glosario, reglas, ciclos de vida, ER de 19 tablas) |
 | 04 · Arquitectura | Pendiente — es el tema en el que más se quiere aprender; se escribirá en formato de enseñanza |
 | 05 · Calidad | Pendiente |
-| Backlog | v1.1 ✅ (10 épicas, 39 historias, 6 tareas técnicas) |
+| Backlog | v1.2 ✅ (10 épicas, 41 historias, 6 tareas técnicas; Jira SCRUM-5..62) |
+| Rescate del IGOR original (`docs/legado/`) | v1 ✅ — 3 informes detallados + resumen |
 
 ## Pendientes y riesgos
-- 🔴 **Credenciales filtradas** en el historial público de git (MongoDB Atlas, Gmail y Google OAuth). Hay que rotarlas: solo puede hacerlo el dueño de las cuentas (tarea T-10.6, SCRUM-57).
-- 🟠 El cluster de MongoDB actual está a nombre de otra persona; se reemplaza por PostgreSQL.
+- 🔴 **Credenciales filtradas** en el historial público de git. **Gmail y Google OAuth** siguen pendientes de rotar (solo el dueño de las cuentas puede hacerlo). La de **MongoDB Atlas** deja de ser un riesgo si se confirma que el cluster fue eliminado (tarea T-10.6, SCRUM-57).
+- 🟠 Render: el build del monorepo funciona, pero la app vieja no tiene base de datos: el cluster de MongoDB ya no existe en DNS (probablemente eliminado). Queda caída hasta el backend nuevo (T-10.5). **Despliegue en pausa** hasta revisar los diagramas.
+- 🟠 **`main` falla el Quality Gate** desde la fusión del PR #4 (el código heredado cuenta como nuevo). Arreglo en el PR #5: `sonar.projectVersion=0.1.0` deja la fusión del monorepo como línea base. Los 8 hotspots quedan "por revisar" a propósito: SonarQube Cloud solo permite cerrarlos como FIXED o SAFE, y ninguno es cierto; se corrigen en T-10.3.
 - 🟡 SonarQube Cloud usa el análisis automático y el gate por defecto ("Sonar way"), sin cobertura. Para exigir 90 % hay que pasar el análisis a CI (T-10.1).
+- 🟡 Huecos del backlog del rescate: **decididos 7 de 12** (calendario HU-4.8, actividad HU-7.3, metas KPI, confirmaciones, documento de identidad; recursos materiales y código PRY fuera). **Pendientes:** prioridad, solicitud de cambio, evidencia en tareas, motivo obligatorio. Ver `docs/legado/README.md` §5.
+- 🟡 **ADR 0006 propuesto:** archivos de entregables en Cloudflare R2 (el disco de Render se borra y Neon tiene 1 GB). Falta la aprobación del dueño. Antes de E6.
 - 🟡 Elegir la librería de componentes de React (candidatas: MUI y Mantine).
+- 🟡 Base de datos para desarrollo local (se decide al arrancar T-10.2): instalar Docker Desktop y levantar Postgres con docker-compose, o usar una rama de desarrollo de Neon. Neon se crea en la **cuenta propia del dueño** y en la misma región que Render.
 - 🟡 Render sigue apuntando a la raíz del repo: después de fusionar el monorepo hay que cambiar su **Root Directory** a `backend`.

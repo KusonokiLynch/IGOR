@@ -66,7 +66,7 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 
 ## Pendientes y riesgos
 - 🔴 **Credenciales filtradas** en el historial público de git. **Gmail y Google OAuth** siguen pendientes de rotar (solo el dueño de las cuentas puede hacerlo). La de **MongoDB Atlas** deja de ser un riesgo si se confirma que el cluster fue eliminado (tarea T-10.6, SCRUM-57).
-- 🟠 Render: el build del monorepo funciona, pero la app vieja no tiene base de datos: el cluster de MongoDB ya no existe en DNS (probablemente eliminado). Queda caída hasta el backend nuevo (T-10.5).
+- 🟠 Render: el build del monorepo funciona, pero la app vieja no tiene base de datos: el cluster de MongoDB ya no existe en DNS (probablemente eliminado). Queda caída hasta el backend nuevo (T-10.5). **Despliegue en pausa** hasta revisar los diagramas.
 - 🔴 **`main` falla el Quality Gate** desde la fusión del PR #4: al cambiar de ruta, todo el código heredado cuenta como "nuevo" (Fiabilidad C por accesibilidad en plantillas Thymeleaf y 8 hotspots sin revisar). Solución en SonarCloud: mover el punto de partida del código nuevo a `da1dd7d` y marcar los hotspots como *Acknowledged* (no *Safe*: son riesgos reales que se corrigen en T-10.3). Hace falta un token de Sonar o que el dueño lo haga en la web.
 - 🟡 SonarQube Cloud usa el análisis automático y el gate por defecto ("Sonar way"), sin cobertura. Para exigir 90 % hay que pasar el análisis a CI (T-10.1).
 - 🟡 Elegir la librería de componentes de React (candidatas: MUI y Mantine).

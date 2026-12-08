@@ -1,20 +1,20 @@
 ---
-id: LECCION-02
+id: LECCION-ARQ-02
 tipo: leccion
 estado: borrador
 actualizado: 2026-12-08
 resumen: "Cómo se pasa del modelo de dominio al esquema físico de PostgreSQL: dónde vive cada regla, qué no se guarda, arco exclusivo, inmutabilidad, índices y la trampa del NULL en los CHECK."
-relacionados: [docs/aprendizaje/arquitectura/01-relaciones-bd.md, docs/esquema/esquema.sql, docs/esquema/README.md, docs/03-dominio.md]
+relacionados: [aprendizaje/arquitectura/01-relaciones-bd.md, docs/esquema/esquema.sql, docs/esquema/README.md, docs/03-dominio.md]
 ---
 
 # Lección 2 · Del modelo de dominio al esquema físico
 
 > **Antes:** la [lección 1](01-relaciones-bd.md) muestra qué falló en las relaciones del IGOR original.
-> **Aquí:** las decisiones que se tomaron al escribir [esquema.sql](../../esquema/esquema.sql). Cada punto cita la restricción real, para que la busques en el archivo.
+> **Aquí:** las decisiones que se tomaron al escribir [esquema.sql](../../docs/esquema/esquema.sql). Cada punto cita la restricción real, para que la busques en el archivo.
 
 ## 1. Dónde vive cada regla
 
-[03-dominio](../../03-dominio.md) §2 tiene 12 reglas del negocio. La pregunta para cada una es: **¿la base de datos puede comprobarla sola?**
+[03-dominio](../../docs/03-dominio.md) §2 tiene 12 reglas del negocio. La pregunta para cada una es: **¿la base de datos puede comprobarla sola?**
 
 - **Si la regla mira una sola fila → `CHECK` en la base.** Ejemplo: "un Cliente pertenece a una empresa y los demás roles a ninguna" (`usuario_empresa_solo_cliente`):
 
@@ -94,7 +94,7 @@ La corrección convierte el NULL en texto vacío antes de medirlo:
 OR length(trim(coalesce(motivo, ''))) > 0
 ```
 
-**Lección:** en SQL hay tres valores de verdad (verdadero, falso y desconocido). Toda regla sobre una columna que admite NULL necesita una prueba con NULL explícito. Por eso [pruebas.sql](../../esquema/pruebas.sql) tiene casos que **deben fallar**: probar solo los casos buenos no habría encontrado este error.
+**Lección:** en SQL hay tres valores de verdad (verdadero, falso y desconocido). Toda regla sobre una columna que admite NULL necesita una prueba con NULL explícito. Por eso [pruebas.sql](../../docs/esquema/pruebas.sql) tiene casos que **deben fallar**: probar solo los casos buenos no habría encontrado este error.
 
 ## 7. Detalles que evitan errores comunes
 

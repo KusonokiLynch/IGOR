@@ -1,15 +1,15 @@
 ---
-id: LECCION-01
+id: LECCION-ARQ-01
 tipo: leccion
 estado: borrador
 actualizado: 2026-12-04
 resumen: "Qué falló en las relaciones de la BD del IGOR original y cómo se corrigió (listas en columnas, roles como tablas, acciones como datos)."
-relacionados: [docs/aprendizaje/arquitectura/02-esquema-fisico.md, docs/legado/informe-modelos.md, docs/03-dominio.md]
+relacionados: [aprendizaje/arquitectura/02-esquema-fisico.md, docs/legado/informe-modelos.md, docs/03-dominio.md]
 ---
 
 # Lección 1 · Relaciones de la base de datos: qué falló en el IGOR original
 
-> **Estado:** notas (2026-12-04); la continuación paso a paso es la [lección 2](02-esquema-fisico.md). El detalle, modelo por modelo, está en [informe-modelos](../../legado/informe-modelos.md) §2 a §4. El modelo corregido está en [03-dominio](../../03-dominio.md).
+> **Estado:** notas (2026-12-04); la continuación paso a paso es la [lección 2](02-esquema-fisico.md). El detalle, modelo por modelo, está en [informe-modelos](../../docs/legado/informe-modelos.md) §2 a §4. El modelo corregido está en [03-dominio](../../docs/03-dominio.md).
 >
 > **Hecho (2026-12-08):** la versión paso a paso, del modelo al esquema físico, es la [lección 2](02-esquema-fisico.md).
 
@@ -64,7 +64,7 @@ El diccionario de datos tiene columnas como `GestionarKPI LIST`, `EliminarProyec
 
 Es el error de fondo más grave, porque **lo que alguien puede hacer es un permiso, no un dato**.
 
-**Corrección:** los permisos viven en la matriz de autorización de [02-requisitos](../../02-requisitos.md) §4.
+**Corrección:** los permisos viven en la matriz de autorización de [02-requisitos](../../docs/02-requisitos.md) §4.
 
 ## 6. Errores menores, pero repetidos
 

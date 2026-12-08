@@ -970,7 +970,7 @@ Crear la estructura por módulos de la API, el manejo de errores estándar (Prob
 - **Prioridad:** Must
 
 ### T-10.4 · Esqueleto del frontend React + TypeScript
-Crear el proyecto con Vite, definir el enrutado, el layout por rol, la librería de componentes, el cliente HTTP hacia la API, la configuración de Vitest y la guía de aprendizaje en `docs/aprendizaje/`.
+Crear el proyecto con Vite, definir el enrutado, el layout por rol, la librería de componentes, el cliente HTTP hacia la API, la configuración de Vitest y la guía de aprendizaje en `aprendizaje/`.
 
 - **Prioridad:** Must
 

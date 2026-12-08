@@ -30,7 +30,9 @@ Nació como proyecto de grado del SENA (Spring MVC + MongoDB + Thymeleaf). Ahora
 ```
 backend/    API Spring Boot (antes en la raíz)
 frontend/   React + TypeScript (se crea en T-10.4)
-docs/  contexto/  scripts/
+docs/          documentación del producto
+aprendizaje/   lecciones (arquitectura, IA, React)
+contexto/  scripts/
 ```
 En Render hay que configurar **Root Directory = `backend`** para que encuentre el `Dockerfile`.
 
@@ -64,7 +66,7 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 | 02 · Requisitos | Borrador v0.1 ✅ (33 RNF medibles + matriz de autorización) |
 | 03 · Dominio | Borrador v0.2 ✅ (glosario, reglas, ciclos de vida, ER alineado con el esquema) |
 | Esquema de la BD (`docs/esquema/`) | v0.1 ✅ — 17 tablas + vista, validado en PostgreSQL 17.2 (25/25 pruebas); adjunto en SCRUM-53 |
-| Aprendizaje (`docs/aprendizaje/`) | Lección 1 (relaciones de la BD) y lección 2 (del dominio al esquema físico) |
+| Aprendizaje (`aprendizaje/`, sección aparte en la raíz) | Arquitectura: lección 1 (relaciones de la BD) y 2 (del dominio al esquema físico) · IA: lección 1 (documentación para agentes) · Ruta de 9 lecciones de arquitectura |
 | 04 · Arquitectura | Pendiente — es el tema en el que más se quiere aprender; se escribirá en formato de enseñanza |
 | 05 · Calidad | Pendiente |
 | Backlog | v1.3 ✅ (10 épicas, 42 historias, 6 tareas técnicas; Jira SCRUM-5..63) |

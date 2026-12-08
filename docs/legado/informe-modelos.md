@@ -4,7 +4,7 @@ tipo: legado
 estado: aprobado
 actualizado: 2026-12-04
 resumen: "Análisis detallado de los 5 modelos de datos y los diagramas UML del original. Archivo largo: buscar por sección."
-relacionados: [docs/legado/README.md, docs/03-dominio.md, docs/aprendizaje/arquitectura/01-relaciones-bd.md]
+relacionados: [docs/legado/README.md, docs/03-dominio.md, aprendizaje/arquitectura/01-relaciones-bd.md]
 ---
 
 # Informe: rescate de diagramas UML y modelos de datos del IGOR original

@@ -505,7 +505,7 @@ Plantilla de pmoinformatica.com con estas columnas: ID, rol, funcionalidad, raz�
 - **Disponibilidad del único desarrollador (antes, "carga académica").** Mitigación: sprints cortos y backlog priorizado con Must, Should y Could.
 - **Cambios de alcance (antes, "cambios frecuentes de requisitos").** Mitigación: visión v0.2 congelada para el MVP y decisiones registradas en ADR.
 - **Limitaciones de los planes gratuitos (antes, "limitaciones técnicas del entorno"):** arranque en frío de Render y límites de almacenamiento y cómputo de Neon. Mitigación: ADR 0004, estado de "cargando" y límite de tamaño de archivos.
-- **Curva de aprendizaje de React (riesgo nuevo).** Mitigación: `docs/aprendizaje/`.
+- **Curva de aprendizaje de React (riesgo nuevo).** Mitigación: `aprendizaje/`.
 - **El Quality Gate exigente frena el avance (riesgo nuevo).** Mitigación: tests desde el inicio y componentes compartidos.
 
 ---

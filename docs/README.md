@@ -4,7 +4,7 @@ tipo: mapa
 estado: aprobado
 actualizado: 2026-12-08
 resumen: "Mapa de toda la documentación de IGOR: un enlace y una línea por documento. Punto de partida para personas y agentes."
-relacionados: [CLAUDE.md, contexto/proyecto.md]
+relacionados: [CLAUDE.md, contexto/proyecto.md, aprendizaje/README.md]
 ---
 
 # Documentación de IGOR
@@ -44,12 +44,7 @@ relacionados: [CLAUDE.md, contexto/proyecto.md]
 
 ## Aprendizaje
 
-Lecciones escritas para aprender arquitectura con el propio proyecto. Van en orden.
-
-| Lección | Tema |
-|---|---|
-| [1 · Relaciones de la BD](aprendizaje/arquitectura/01-relaciones-bd.md) | Qué falló en las relaciones del modelo original y cómo se corrige |
-| [2 · Del dominio al esquema físico](aprendizaje/arquitectura/02-esquema-fisico.md) | Dónde vive cada regla, qué no se guarda, arco exclusivo, la trampa del NULL, índices |
+Las lecciones tienen su propia sección, al mismo nivel que `docs/`: **[aprendizaje/](../aprendizaje/README.md)**. Ahí están las de arquitectura e IA, y la ruta de lo que viene.
 
 ## El IGOR original (solo referencia)
 

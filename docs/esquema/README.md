@@ -5,7 +5,7 @@ estado: borrador
 version: 0.1
 actualizado: 2026-12-08
 resumen: "Esquema físico de PostgreSQL del MVP (17 tablas + v_avance_hito), validado en PostgreSQL 17.2 con 25 casos de prueba de restricciones."
-relacionados: [docs/03-dominio.md, docs/esquema/esquema.sql, docs/esquema/pruebas.sql, docs/aprendizaje/arquitectura/02-esquema-fisico.md]
+relacionados: [docs/03-dominio.md, docs/esquema/esquema.sql, docs/esquema/pruebas.sql, aprendizaje/arquitectura/02-esquema-fisico.md]
 ---
 
 # Esquema de la base de datos
@@ -15,7 +15,7 @@ relacionados: [docs/03-dominio.md, docs/esquema/esquema.sql, docs/esquema/prueba
 | [esquema.sql](esquema.sql) | El **diseño** completo del MVP, comentado. Es la fuente de verdad de columnas, tipos y restricciones. |
 | [pruebas.sql](pruebas.sql) | 25 casos que intentan romper las reglas (y algunos válidos que deben pasar). |
 
-El **porqué** del modelo (glosario, reglas, ciclos de vida, diagrama ER) está en [03-dominio](../03-dominio.md). Cómo se llegó a este esquema, explicado paso a paso, en la [lección 2](../aprendizaje/arquitectura/02-esquema-fisico.md).
+El **porqué** del modelo (glosario, reglas, ciclos de vida, diagrama ER) está en [03-dominio](../03-dominio.md). Cómo se llegó a este esquema, explicado paso a paso, en la [lección 2](../../aprendizaje/arquitectura/02-esquema-fisico.md).
 
 ## De diseño a migraciones
 

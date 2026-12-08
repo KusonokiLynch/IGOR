@@ -14,6 +14,7 @@ Registro de avances y decisiones, del más reciente al más antiguo.
   - Se borró la bóveda vacía `Obsidian/`.
 - Documentado: `docs/esquema/README.md` (migraciones V1..V6), lección 2 de arquitectura (del dominio al esquema físico), 03-dominio v0.2 (ER alineado con el esquema; el diagrama muestra solo claves, las columnas viven en `esquema.sql`), backlog v1.3 (HU-3.8 nueva; prioridad en HU-3.1, 3.3, 3.4, 3.6 y 5.1; evidencia en HU-5.3), `legado/README` §5 con los 12 huecos decididos.
 - La lección 1 se había subido a la rama del PR #5 después de fusionarlo y nunca llegó a `main`: se recupera en esta rama.
+- **Las lecciones pasan a una sección propia, `aprendizaje/`, al mismo nivel que `docs/`** (docs = qué es el producto; aprendizaje = por qué y cómo se piensa). Tiene su mapa con una ruta de 9 lecciones de arquitectura, y se agrega la lección de IA 1 (documentación que los agentes navegan bien). IDs `LECCION-ARQ-NN` y `LECCION-IA-NN`.
 
 ## 2026-12-07
 - PR #5 fusionado. El Quality Gate de `main` sigue rojo porque el análisis 0.1.0 fue la línea base; se pone verde con la próxima fusión.

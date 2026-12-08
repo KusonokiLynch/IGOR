@@ -76,7 +76,7 @@ Los diagramas se hicieron **para entregarlos**, no para guiar la construcción. 
 
 ## 4. Lecciones de arquitectura
 
-Ordenadas de mayor a menor impacto. Son la base del plan de aprendizaje en `docs/aprendizaje/` (pendiente).
+Ordenadas de mayor a menor impacto. Son la base del plan de aprendizaje en [aprendizaje/](../../aprendizaje/README.md).
 
 1. **Una sola arquitectura, no un dibujo por entrega.** Diagramas, código e interfaz describen el mismo sistema; si cambia uno, cambia el otro en el mismo PR.
 2. **Módulos por capacidad de negocio.** Se agrupa por lo que cambia junto (Solicitudes, Proyectos), no por tipo técnico (CRUD/GET/SET) ni por rol de usuario.

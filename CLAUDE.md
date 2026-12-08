@@ -1,7 +1,7 @@
 # IGOR — guía para agentes
 
 Plataforma para agencias de software: solicitud → proyecto → hitos y tareas → entregables → cierre.
-Monorepo: `backend/` (Spring Boot), `frontend/` (React + TS, pendiente), `docs/`, `contexto/`.
+Monorepo: `backend/` (Spring Boot), `frontend/` (React + TS, pendiente), `docs/` (producto), `aprendizaje/` (lecciones), `contexto/` (estado).
 El repo también es la **bóveda de Obsidian** del proyecto: toda nota vive aquí, versionada.
 
 ## Cómo navegar (de lo general a lo específico)
@@ -18,7 +18,7 @@ El repo también es la **bóveda de Obsidian** del proyecto: toda nota vive aqu�
    | `ADR-NNNN` | `docs/decisiones/NNNN-*.md` | |
    | tablas y restricciones | `docs/esquema/esquema.sql` | secciones por épica (`-- E3 ·`) |
    | `SCRUM-NN` | Jira (kusonoki.atlassian.net) | cada issue lleva la etiqueta `ref-<ID>`, p. ej. `ref-HU-3.8` |
-   | lecciones | `docs/aprendizaje/` | |
+   | lecciones (`LECCION-ARQ-NN`, `LECCION-IA-NN`) | `aprendizaje/` (mapa en `aprendizaje/README.md`) | separado de `docs/`: explica el porqué |
 
 4. **Lee el frontmatter primero** (primeras 12 líneas): `resumen` dice si el archivo sirve y `relacionados` dice a dónde seguir.
 5. `docs/legado/` describe el sistema **viejo** (SENA, MongoDB). Úsalo solo para preguntas sobre el original o el porqué de una decisión.
@@ -27,7 +27,7 @@ El repo también es la **bóveda de Obsidian** del proyecto: toda nota vive aqu�
 ## Cómo escribir documentación
 
 - **Enlaces:** Markdown relativos `[texto](ruta.md)`. Nunca `[[wikilinks]]` ni embeds `![[...]]`: los agentes y GitHub no los resuelven.
-- **Frontmatter** obligatorio en cada `.md` de `docs/` (plantilla en `docs/README.md`).
+- **Frontmatter** obligatorio en cada `.md` de `docs/` y `aprendizaje/` (plantilla en `docs/README.md`).
 - **IDs:** todo elemento nuevo sigue el formato existente y se escribe siempre igual (es lo que hace funcionar la búsqueda).
 - **Una sola fuente de verdad:** enlazar, no copiar. Si algo cambia, se cambia en su documento dueño.
 - Nada de Dataview ni Canvas: los índices son listas estáticas.

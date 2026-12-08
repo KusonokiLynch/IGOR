@@ -25,5 +25,5 @@ relacionados: [docs/decisiones/0001-api-rest-y-spa.md]
 - **Vue:** más fácil de aprender, pero con menos ofertas de trabajo.
 
 ## Consecuencias
-- El dueño del producto todavía no conoce React, así que cada concepto nuevo se documenta en `docs/aprendizaje/`.
+- El dueño del producto todavía no conoce React, así que cada concepto nuevo se documenta en `aprendizaje/`.
 - La librería de componentes y estilos sigue pendiente: Tailwind se dejó de lado y las candidatas son MUI y Mantine.

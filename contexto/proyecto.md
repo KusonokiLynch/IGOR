@@ -41,7 +41,7 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 | `docs/documentacion-inicial` | Visión, ADRs, backlog y script de Jira | ✅ Fusionada (PR #2) |
 | `chore/monorepo` | Backend movido a `backend/`, README de monorepo, E1 replanteada y `contexto/` | ✅ Fusionada (PR #4) |
 | `docs/rescate-legado` | Rescate del IGOR original, 02-requisitos, 03-dominio, ADR 0006, Sonar 0.1.0 | ✅ Fusionada (PR #5) |
-| `docs/esquema-bd` | Esquema de la BD validado, 4 huecos decididos, HU-3.8, lección 2, bóveda de Obsidian + `CLAUDE.md` | 🔨 En curso, sin commit |
+| `docs/esquema-bd` | Esquema de la BD validado, 4 huecos decididos, HU-3.8, lección 2, bóveda de Obsidian + `CLAUDE.md` | 🔍 PR #6 abierto |
 
 ## Sprint actual
 **Sprint 0** (2026-12-03 → 2026-12-17)

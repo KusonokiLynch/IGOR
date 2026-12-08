@@ -1,3 +1,13 @@
+---
+id: DOC-01
+tipo: vision
+estado: aprobado
+version: 0.3
+actualizado: 2026-12-04
+resumen: "Problema, propuesta, roles, alcance del MVP, indicadores, restricciones y riesgos."
+relacionados: [docs/02-requisitos.md, docs/historias/backlog.md, docs/legado/README.md]
+---
+
 # 01 · Visión del producto
 
 > **Estado:** v0.3 — preguntas de alcance resueltas (2026-12-04); riesgos y criterios de éxito rescatados del acta original.
@@ -111,7 +121,7 @@ Rescatados del acta de constitución del IGOR original y reescritos para el cont
 | Poca disponibilidad del único desarrollador (en el original: "carga académica") | Sprints cortos y backlog priorizado (Must, Should, Could) |
 | Cambios de alcance (en el original: "cambios frecuentes de requisitos") | Visión congelada para el MVP; cada cambio de fondo queda en un ADR |
 | Límites de los planes gratuitos: arranque en frío de Render, cómputo y almacenamiento de Neon | ADR 0004, estado de "conectando" en el frontend, límite de tamaño de archivos |
-| Curva de aprendizaje de React y de arquitectura | Guías en `docs/aprendizaje/` y lecciones por decisión |
+| Curva de aprendizaje de React y de arquitectura | Guías en `aprendizaje/` y lecciones por decisión |
 | El Quality Gate exigente frena el avance | Tests desde la primera historia y componentes compartidos |
 
 ## 10. Criterios de éxito del proyecto

@@ -1,3 +1,13 @@
+---
+id: DOC-02
+tipo: requisitos
+estado: borrador
+version: 0.1
+actualizado: 2026-12-04
+resumen: "Requisitos funcionales (resumen), 33 RNF medibles con ID RNF-XXX-NN y la matriz de autorización por rol (§4)."
+relacionados: [docs/01-vision.md, docs/03-dominio.md, docs/historias/backlog.md]
+---
+
 # 02 · Requisitos
 
 > **Estado:** borrador v0.1 (2026-12-04) — construido a partir de la visión v0.2, el backlog y el [rescate del IGOR original](legado/README.md).

@@ -13,6 +13,7 @@ IGOR/
 ├── backend/     API REST · Spring Boot 3.5 · Java 21
 ├── frontend/    SPA · React + TypeScript + Vite (en construcción)
 ├── docs/        Visión, requisitos, arquitectura, ADRs y backlog
+├── aprendizaje/ Lecciones de arquitectura, IA y React, con casos reales del proyecto
 ├── contexto/    Estado del proyecto y bitácora
 └── scripts/     Utilidades (p. ej. sincronizar el backlog con Jira)
 ```

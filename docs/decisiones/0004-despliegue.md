@@ -1,3 +1,12 @@
+---
+id: ADR-0004
+tipo: decision
+estado: propuesta
+actualizado: 2026-12-02
+resumen: "Despliegue en Render (API), Neon (BD) y Vercel (frontend), todo en plan gratuito."
+relacionados: [docs/decisiones/0006-almacenamiento-archivos.md]
+---
+
 # ADR 0004 · Despliegue: Render (API) + Neon (BD) + Vercel (frontend)
 
 - **Estado:** Propuesta — revisar las condiciones de los planes gratuitos antes de aceptarla

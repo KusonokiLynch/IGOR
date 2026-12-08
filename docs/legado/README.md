@@ -1,3 +1,13 @@
+---
+id: LEGADO
+tipo: legado
+estado: aprobado
+version: 1
+actualizado: 2026-12-08
+resumen: "Qué se rescata, corrige y descarta del IGOR original (SENA) y decisiones sobre los 12 huecos que encontró el rescate (§5)."
+relacionados: [docs/legado/informe-modelos.md, docs/legado/informe-documentos.md, docs/legado/informe-arquitectura-ui.md]
+---
+
 # Rescate del IGOR original
 
 > **Qué es esto:** el análisis de toda la documentación del IGOR original (proyecto de grado del SENA, 4 trimestres) para rescatar lo que sirve, corregir lo que estaba mal y descartar con criterio lo que no aplica.
@@ -66,7 +76,7 @@ Los diagramas se hicieron **para entregarlos**, no para guiar la construcción. 
 
 ## 4. Lecciones de arquitectura
 
-Ordenadas de mayor a menor impacto. Son la base del plan de aprendizaje en `docs/aprendizaje/` (pendiente).
+Ordenadas de mayor a menor impacto. Son la base del plan de aprendizaje en [aprendizaje/](../../aprendizaje/README.md).
 
 1. **Una sola arquitectura, no un dibujo por entrega.** Diagramas, código e interfaz describen el mismo sistema; si cambia uno, cambia el otro en el mismo PR.
 2. **Módulos por capacidad de negocio.** Se agrupa por lo que cambia junto (Solicitudes, Proyectos), no por tipo técnico (CRUD/GET/SET) ni por rol de usuario.
@@ -83,15 +93,15 @@ Ordenadas de mayor a menor impacto. Son la base del plan de aprendizaje en `docs
 
 ## 5. Huecos que el rescate encontró en el backlog nuevo
 
-El material viejo tenía ideas que la visión o el backlog actuales **no cubren**. Decisiones del dueño del producto (2026-12-04):
+El material viejo tenía ideas que la visión o el backlog actuales **no cubren**. Decisiones del dueño del producto (2026-12-04 y 2026-12-07):
 
 | # | Idea | Origen | Propuesta | Decisión |
 |---|---|---|---|---|
-| 1 | **Prioridad** en solicitud, proyecto y tarea | RF07, RF29, todos los modelos | El cliente indica la urgencia y el Supervisor fija la prioridad; las bandejas ordenan por prioridad. *Recomendado* | ⏳ Pendiente |
+| 1 | **Prioridad** en solicitud, proyecto y tarea | RF07, RF29, todos los modelos | El cliente indica la urgencia y el Supervisor fija la prioridad; las bandejas ordenan por prioridad. *Recomendado* | ✅ Prioridad 1..3 en solicitud (urgencia del cliente + prioridad del Supervisor), proyecto y tarea (2026-12-07) |
 | 2 | **Recursos que no son personas** (licencias, ambientes, equipos) | Clases, MER, modelo relacional 03 | La visión los promete y ninguna historia los cubre: o se agrega HU-4.7, o se corrige la visión | ❌ Fuera del MVP; se corrige la visión |
-| 3 | **Solicitud de cambio** sobre un proyecto en curso | RF09, casos de uso de Proyectos | HU-3.8, con el mismo flujo de evaluación y aprobación | ⏳ Pendiente |
-| 4 | **Evidencia y comentario** al enviar una tarea a revisión | RF11, RF18, `Tarea.evidencias` | Agregado a HU-5.3 | ⏳ Pendiente |
-| 5 | **Motivo** obligatorio al pausar, cancelar o rechazar | HU-008 del T3 | Se guarda en el historial | ⏳ Pendiente |
+| 3 | **Solicitud de cambio** sobre un proyecto en curso | RF09, casos de uso de Proyectos | HU-3.8, con el mismo flujo de evaluación y aprobación | ✅ HU-3.8: `solicitud.tipo = CAMBIO` (2026-12-07) |
+| 4 | **Evidencia y comentario** al enviar una tarea a revisión | RF11, RF18, `Tarea.evidencias` | Agregado a HU-5.3 | ✅ HU-5.3: comentario obligatorio + adjuntos (2026-12-07) |
+| 5 | **Motivo** obligatorio al pausar, cancelar o rechazar | HU-008 del T3 | Se guarda en el historial | ✅ En `evento_historial.motivo`, exigido por la BD (2026-12-07) |
 | 6 | **Calendario de hitos** de todos los proyectos | HU-18 "cronograma general" | HU-4.8 para Director y Supervisor (*Could*) | ✅ HU-4.8 |
 | 7 | **Código legible del proyecto** (PRY-0001) | serialProyecto | Agregarlo a HU-3.6 | ❌ No se agrega |
 | 8 | **Prueba de carga** básica | HU-16 | Tarea T-10.7 con k6 | ❌ Sin tarea propia; el RNF se revisa al cerrar el MVP |

@@ -1,3 +1,12 @@
+---
+id: ADR-0003
+tipo: decision
+estado: aceptada
+actualizado: 2026-12-02
+resumen: "PostgreSQL + JPA + Flyway en lugar de MongoDB."
+relacionados: [docs/03-dominio.md, docs/esquema/esquema.sql]
+---
+
 # ADR 0003 · PostgreSQL en lugar de MongoDB
 
 - **Estado:** Aceptada

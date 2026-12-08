@@ -1,3 +1,12 @@
+---
+id: LEGADO-DOCUMENTOS
+tipo: legado
+estado: aprobado
+actualizado: 2026-12-04
+resumen: "Rescate de los documentos de texto del original (actas, requisitos, historias del T3, patrones). Archivo largo: buscar por sección."
+relacionados: [docs/legado/README.md, docs/01-vision.md, docs/02-requisitos.md]
+---
+
 # Informe: rescate de los documentos de texto de `CU/` (IGOR original) para el IGOR nuevo
 
 > Alcance: documentos de texto y office de `CU/` (docx, xlsx, pptx y txt). No incluye los diagramas `.mdj`, `.drawio` ni los PNG sueltos, salvo las imágenes incrustadas en *Patrones.docx* y en la sustentación.
@@ -496,7 +505,7 @@ Plantilla de pmoinformatica.com con estas columnas: ID, rol, funcionalidad, raz�
 - **Disponibilidad del único desarrollador (antes, "carga académica").** Mitigación: sprints cortos y backlog priorizado con Must, Should y Could.
 - **Cambios de alcance (antes, "cambios frecuentes de requisitos").** Mitigación: visión v0.2 congelada para el MVP y decisiones registradas en ADR.
 - **Limitaciones de los planes gratuitos (antes, "limitaciones técnicas del entorno"):** arranque en frío de Render y límites de almacenamiento y cómputo de Neon. Mitigación: ADR 0004, estado de "cargando" y límite de tamaño de archivos.
-- **Curva de aprendizaje de React (riesgo nuevo).** Mitigación: `docs/aprendizaje/`.
+- **Curva de aprendizaje de React (riesgo nuevo).** Mitigación: `aprendizaje/`.
 - **El Quality Gate exigente frena el avance (riesgo nuevo).** Mitigación: tests desde el inicio y componentes compartidos.
 
 ---

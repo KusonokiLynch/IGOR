@@ -1,3 +1,12 @@
+---
+id: LEGADO-MODELOS
+tipo: legado
+estado: aprobado
+actualizado: 2026-12-04
+resumen: "Análisis detallado de los 5 modelos de datos y los diagramas UML del original. Archivo largo: buscar por sección."
+relacionados: [docs/legado/README.md, docs/03-dominio.md, aprendizaje/arquitectura/01-relaciones-bd.md]
+---
+
 # Informe: rescate de diagramas UML y modelos de datos del IGOR original
 
 > **Alcance:** `CU/TRIMESTRE 1/CASOS DE USO`, `CU/TRIMESTRE 1/DIAGRAMA DE CLASES`, `CU/TRIMESTRE 2/MODULO ENTIDAD RELACION SHEN`, `CU/TRIMESTRE 2/MODELO RELACIONAL`, `CU/TRIMESTRE 2/DIAGRAMAS DE ACTIVIDAD`, `CU/TRIMESTRE 2/DIAGRAMA DE SECUENCIAS` y, solo para cruzar datos, `CU/TRIMESTRE 2/DICCIONARIO DE DATOS`.

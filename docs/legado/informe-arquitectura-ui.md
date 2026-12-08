@@ -1,3 +1,12 @@
+---
+id: LEGADO-ARQ-UI
+tipo: legado
+estado: aprobado
+actualizado: 2026-12-04
+resumen: "Diagramas de paquetes, componentes, despliegue y red del original, más wireframes y diseño web."
+relacionados: [docs/legado/README.md]
+---
+
 # Informe: diagramas de arquitectura y diseño de interfaz del IGOR original (carpeta `CU/`)
 
 > Alcance: `TRIMESTRE 3/` (paquetes, componentes, vista de despliegue, red), `TRIMESTRE 2/WIREFRAME/` y `TRIMESTRE 4/PROYECTO/Diseño web/`.

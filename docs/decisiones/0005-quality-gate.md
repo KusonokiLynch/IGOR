@@ -1,3 +1,12 @@
+---
+id: ADR-0005
+tipo: decision
+estado: aceptada
+actualizado: 2026-12-02
+resumen: "Quality Gate de SonarQube Cloud: cobertura >= 90 % y duplicación < 1 % en código nuevo."
+relacionados: [docs/02-requisitos.md]
+---
+
 # ADR 0005 · Quality Gate en SonarQube Cloud
 
 - **Estado:** Aceptada

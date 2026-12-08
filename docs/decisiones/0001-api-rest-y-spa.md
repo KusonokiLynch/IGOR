@@ -1,3 +1,12 @@
+---
+id: ADR-0001
+tipo: decision
+estado: aceptada
+actualizado: 2026-12-02
+resumen: "El backend es una API REST y el frontend una SPA separada."
+relacionados: [docs/decisiones/0002-react-typescript.md]
+---
+
 # ADR 0001 · Backend como API REST y frontend como SPA
 
 - **Estado:** Aceptada

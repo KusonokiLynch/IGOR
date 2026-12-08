@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./CU/**)",
+      "Read(./backend/target/**)",
+      "Read(./.obsidian/**)"
+    ]
+  }
+}

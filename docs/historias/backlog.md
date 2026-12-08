@@ -1,3 +1,13 @@
+---
+id: BACKLOG
+tipo: backlog
+estado: aprobado
+version: 1.3
+actualizado: 2026-12-08
+resumen: "10 épicas (E1..E10), historias HU-x.y en Gherkin y tareas técnicas T-10.x; fuente de verdad que se carga en Jira. Archivo largo: buscar por ID."
+relacionados: [docs/01-vision.md, docs/03-dominio.md, scripts/jira-cargar-backlog.ps1]
+---
+
 # Backlog de IGOR — Épicas e historias de usuario
 
 > **Fuente de verdad:** este archivo. Se carga en Jira (proyecto IGOR, clave `SCRUM`) con `scripts/jira-cargar-backlog.ps1`.
@@ -301,7 +311,7 @@ Que los pedidos de los clientes entren por un único canal y sigan un flujo clar
 ```gherkin
 Escenario: Solicitud registrada
   Dado que soy Cliente
-  Cuando creo una solicitud con título, descripción, tipo y fecha deseada
+  Cuando creo una solicitud con título, descripción, categoría, urgencia (baja, media o alta) y fecha deseada
   Entonces queda en estado "Nueva" con un código único, por ejemplo SOL-0042
   Y los Supervisores reciben una notificación
 
@@ -344,6 +354,11 @@ Escenario: Bandeja con filtros
   Cuando filtro por "Nueva" y ordeno por antigüedad
   Entonces veo primero las solicitudes nuevas más antiguas
 
+Escenario: Ordenar por prioridad
+  Dado que hay solicitudes evaluadas con distinta prioridad
+  Cuando ordeno la bandeja por prioridad
+  Entonces veo primero las de prioridad alta y, a igual prioridad, las más antiguas
+
 Escenario: Tomar una solicitud
   Dado que una solicitud está en "Nueva"
   Cuando la tomo para evaluarla
@@ -358,7 +373,7 @@ Escenario: Tomar una solicitud
 ```gherkin
 Escenario: Recomendar aprobación
   Dado que evalúo una solicitud
-  Cuando registro el alcance, la estimación en semanas y la recomiendo
+  Cuando registro el alcance, la estimación en semanas y la prioridad, y la recomiendo
   Entonces la solicitud pasa a "Recomendada"
   Y los Directores reciben una notificación
 
@@ -371,6 +386,7 @@ Escenario: Rechazar
   Dado que la solicitud no es viable
   Cuando la rechazo
   Entonces el sistema me exige una justificación
+  Y el motivo queda en el historial de la solicitud
   Y el cliente ve el motivo
 ```
 
@@ -396,7 +412,7 @@ Escenario: Aprobación
   Dado que una solicitud está "Recomendada"
   Cuando la apruebo
   Entonces pasa a "Aprobada"
-  Y se crea un proyecto vinculado con los datos de la solicitud y el Supervisor evaluador como responsable
+  Y se crea un proyecto vinculado con los datos de la solicitud, su prioridad y el Supervisor evaluador como responsable
 
 Escenario: Rechazo del Director
   Dado que una solicitud está "Recomendada"
@@ -419,6 +435,30 @@ Escenario: Comentario visible para ambas partes
   Dado que una solicitud está abierta
   Cuando escribo un comentario
   Entonces aparece en el hilo con mi nombre y la fecha, y la otra parte recibe un aviso
+```
+
+### HU-3.8 · Solicitud de cambio sobre un proyecto en curso
+**Como** Cliente **quiero** pedir un cambio sobre uno de mis proyectos **para** ajustar el alcance sin abrir un proyecto nuevo.
+
+- **Prioridad:** Should
+- **Origen:** RF09 y casos de uso de Proyectos del IGOR original (hueco 3 del rescate, decidido el 2026-12-07).
+
+```gherkin
+Escenario: Cambio registrado
+  Dado que mi empresa tiene un proyecto "En curso"
+  Cuando creo una solicitud de cambio sobre ese proyecto con título, descripción y urgencia
+  Entonces queda en estado "Nueva", vinculada al proyecto, y sigue el mismo flujo de evaluación que cualquier solicitud
+
+Escenario: Aprobar un cambio no crea proyecto
+  Dado que una solicitud de cambio está "Recomendada"
+  Cuando el Director la aprueba
+  Entonces pasa a "Aprobada", queda en el historial del proyecto y el Supervisor responsable recibe un aviso
+  Y no se crea un proyecto nuevo
+
+Escenario: Solo proyectos propios y activos
+  Dado que un proyecto está "Cerrado" o "Cancelado", o es de otra empresa
+  Cuando intento pedir un cambio sobre él
+  Entonces el sistema no lo permite
 ```
 
 ---
@@ -582,7 +622,7 @@ El trabajo del día a día del equipo, dentro de cada hito.
 ```gherkin
 Escenario: Crear tarea
   Dado que un proyecto tiene el hito "Diseño aprobado"
-  Cuando creo la tarea "Maquetar pantalla de login" y la asigno a Juan
+  Cuando creo la tarea "Maquetar pantalla de login" con prioridad alta y la asigno a Juan
   Entonces la tarea queda "Por hacer" en ese hito y Juan recibe un aviso
 
 Escenario: Asignar solo a miembros del equipo
@@ -612,8 +652,14 @@ Escenario: Mis tareas
 ```gherkin
 Escenario: Avanzar tarea
   Dado que tengo una tarea "En curso"
-  Cuando la paso a "En revisión"
+  Cuando la paso a "En revisión" con un comentario de lo que hice y, si quiero, archivos de evidencia
   Entonces el Supervisor recibe un aviso para revisarla
+  Y el comentario y la evidencia quedan en la tarea, visibles solo para la agencia
+
+Escenario: Revisión sin comentario
+  Dado que tengo una tarea "En curso"
+  Cuando intento pasarla a "En revisión" sin comentario
+  Entonces el sistema me pide describir lo que hice
 
 Escenario: Solo el Supervisor marca "Hecha"
   Dado que soy Trabajador
@@ -924,7 +970,7 @@ Crear la estructura por módulos de la API, el manejo de errores estándar (Prob
 - **Prioridad:** Must
 
 ### T-10.4 · Esqueleto del frontend React + TypeScript
-Crear el proyecto con Vite, definir el enrutado, el layout por rol, la librería de componentes, el cliente HTTP hacia la API, la configuración de Vitest y la guía de aprendizaje en `docs/aprendizaje/`.
+Crear el proyecto con Vite, definir el enrutado, el layout por rol, la librería de componentes, el cliente HTTP hacia la API, la configuración de Vitest y la guía de aprendizaje en `aprendizaje/`.
 
 - **Prioridad:** Must
 

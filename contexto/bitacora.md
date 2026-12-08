@@ -2,6 +2,24 @@
 
 Registro de avances y decisiones, del más reciente al más antiguo.
 
+## 2026-12-08
+- **Esquema validado** en PostgreSQL 17.2 embebido: el DDL corre y pasan los 25 casos de `docs/esquema/pruebas.sql`. La prueba encontró un error real: `CHECK (... OR length(trim(motivo)) > 0)` dejaba pasar un motivo NULL (un CHECK con resultado NULL se aprueba). Corregido con `coalesce`. Explicado en la lección 2.
+- `esquema.sql` adjunto en Jira **SCRUM-53** (T-10.2), con un comentario de resumen. Backlog sincronizado: HU-3.8 creada como **SCRUM-63**, 57 issues actualizados.
+- **El repo es ahora la bóveda de Obsidian.** Configuración pensada para que los agentes naveguen leyendo lo mínimo:
+  - `CLAUDE.md` en la raíz: mapa de navegación por IDs y reglas del repo.
+  - Frontmatter (`id`, `tipo`, `estado`, `resumen`, `relacionados`) en todos los documentos de `docs/`.
+  - `docs/README.md` reescrito como mapa de toda la documentación, con las convenciones de la bóveda.
+  - Subagente `.claude/agents/explorador-docs.md` (solo lectura, Haiku) para búsquedas en la documentación.
+  - `.claude/settings.json` bloquea la lectura de `CU/`; `.obsidian/` queda fuera de git.
+  - Se borró la bóveda vacía `Obsidian/`.
+- Documentado: `docs/esquema/README.md` (migraciones V1..V6), lección 2 de arquitectura (del dominio al esquema físico), 03-dominio v0.2 (ER alineado con el esquema; el diagrama muestra solo claves, las columnas viven en `esquema.sql`), backlog v1.3 (HU-3.8 nueva; prioridad en HU-3.1, 3.3, 3.4, 3.6 y 5.1; evidencia en HU-5.3), `legado/README` §5 con los 12 huecos decididos.
+- La lección 1 se había subido a la rama del PR #5 después de fusionarlo y nunca llegó a `main`: se recupera en esta rama.
+
+## 2026-12-07
+- PR #5 fusionado. El Quality Gate de `main` sigue rojo porque el análisis 0.1.0 fue la línea base; se pone verde con la próxima fusión.
+- Huecos decididos: **prioridad** (urgencia del cliente + prioridad del Supervisor, 1..3), **solicitud de cambio** (`solicitud.tipo` = PROYECTO_NUEVO|CAMBIO + `proyecto_afectado_id`), **evidencia en tareas** (comentario interno + adjuntos), **motivo obligatorio** (en `evento_historial`, con CHECK).
+- Primer borrador de `docs/esquema/esquema.sql` con todas las tablas del MVP, comentado como lección.
+
 ## 2026-12-04
 - PR #5 revisado: sigue abierto (sin conflictos, Sonar del PR en verde); `main` sigue en rojo hasta fusionarlo. Se guardan las notas sobre las relaciones de la BD del original como lección 1 de arquitectura.
 - Sonar: con el token se confirmó que el código nuevo se define como "previous version". Se declara `sonar.projectVersion=0.1.0` para que el código heredado quede como línea base. Los hotspots no se marcan: SonarQube Cloud solo ofrece FIXED o SAFE y ninguno es verdad.

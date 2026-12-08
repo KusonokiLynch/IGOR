@@ -1,3 +1,12 @@
+---
+id: ADR-0002
+tipo: decision
+estado: aceptada
+actualizado: 2026-12-02
+resumen: "Frontend en React + TypeScript con Vite."
+relacionados: [docs/decisiones/0001-api-rest-y-spa.md]
+---
+
 # ADR 0002 · React + TypeScript para el frontend
 
 - **Estado:** Aceptada

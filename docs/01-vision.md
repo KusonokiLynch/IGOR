@@ -1,3 +1,13 @@
+---
+id: DOC-01
+tipo: vision
+estado: aprobado
+version: 0.3
+actualizado: 2026-12-04
+resumen: "Problema, propuesta, roles, alcance del MVP, indicadores, restricciones y riesgos."
+relacionados: [docs/02-requisitos.md, docs/historias/backlog.md, docs/legado/README.md]
+---
+
 # 01 · Visión del producto
 
 > **Estado:** v0.3 — preguntas de alcance resueltas (2026-12-04); riesgos y criterios de éxito rescatados del acta original.

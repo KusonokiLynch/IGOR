@@ -41,3 +41,10 @@ node_modules/
 dist/
 coverage/
 *.local
+
+# Obsidian (configuración personal; la bóveda es este repo)
+.obsidian/
+.trash/
+
+# Claude Code: solo se versiona la configuración compartida
+.claude/settings.local.json

@@ -1,3 +1,12 @@
+---
+id: LEGADO-DOCUMENTOS
+tipo: legado
+estado: aprobado
+actualizado: 2026-12-04
+resumen: "Rescate de los documentos de texto del original (actas, requisitos, historias del T3, patrones). Archivo largo: buscar por sección."
+relacionados: [docs/legado/README.md, docs/01-vision.md, docs/02-requisitos.md]
+---
+
 # Informe: rescate de los documentos de texto de `CU/` (IGOR original) para el IGOR nuevo
 
 > Alcance: documentos de texto y office de `CU/` (docx, xlsx, pptx y txt). No incluye los diagramas `.mdj`, `.drawio` ni los PNG sueltos, salvo las imágenes incrustadas en *Patrones.docx* y en la sustentación.

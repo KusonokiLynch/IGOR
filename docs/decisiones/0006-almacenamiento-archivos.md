@@ -1,3 +1,12 @@
+---
+id: ADR-0006
+tipo: decision
+estado: propuesta
+actualizado: 2026-12-04
+resumen: "Archivos de entregables en Cloudflare R2 (compatible con S3) detrás de la interfaz AlmacenArchivos; en PostgreSQL solo los metadatos."
+relacionados: [docs/decisiones/0004-despliegue.md, docs/esquema/esquema.sql, docs/02-requisitos.md]
+---
+
 # ADR 0006 · Almacenamiento de archivos de los entregables
 
 - **Estado:** Propuesta — pendiente de aprobación del dueño del producto

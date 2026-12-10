@@ -109,7 +109,7 @@ stateDiagram-v2
 
 ## 4. Modelo de datos (PostgreSQL)
 
-> **Fuente de verdad de columnas y restricciones:** [esquema.sql](esquema/esquema.sql), validado en PostgreSQL 17 (ver [esquema/README](esquema/README.md)). Aquí solo van las tablas, sus relaciones y el porqué; el diagrama muestra claves y columnas clave, no todas.
+> **Fuente de verdad de columnas y restricciones:** [esquema.sql](esquema/esquema.sql), validado en PostgreSQL 18 (ver [esquema/README](esquema/README.md)). Aquí solo van las tablas, sus relaciones y el porqué; el diagrama muestra claves y columnas clave, no todas.
 
 Criterios:
 - Claves `bigint` generadas por la base de datos; nombres en `snake_case` y en singular.

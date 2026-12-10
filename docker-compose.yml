@@ -1,0 +1,28 @@
+# Base de datos de desarrollo. Uso:
+#   cp .env.example .env      (una vez, y elegir la contraseña)
+#   docker compose up -d      arrancar
+#   docker compose down       apagar (conserva los datos)
+#   docker compose down -v    borrar los datos y empezar de cero
+name: igor
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: igor
+      POSTGRES_USER: ${DB_USER:-igor}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Falta DB_PASSWORD. Copia .env.example como .env}
+    ports:
+      # Solo accesible desde este equipo.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # Desde PostgreSQL 18 el volumen va aquí, no en /var/lib/postgresql/data.
+      - datos:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  datos:

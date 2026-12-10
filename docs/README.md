@@ -28,7 +28,7 @@ relacionados: [CLAUDE.md, contexto/proyecto.md, aprendizaje/README.md]
 | Documento | Qué tiene | Estado |
 |---|---|---|
 | [Esquema](esquema/README.md) | Cómo se organiza el esquema y cómo se parte en migraciones V1..V6 | Borrador v0.1 |
-| [esquema.sql](esquema/esquema.sql) | Las 17 tablas y la vista, comentadas; fuente de verdad de columnas y restricciones | Validado en PG 17.2 |
+| [esquema.sql](esquema/esquema.sql) | Las 17 tablas y la vista, comentadas; fuente de verdad de columnas y restricciones | Validado en PG 18.7 |
 | [pruebas.sql](esquema/pruebas.sql) | 25 casos que intentan romper las reglas | 25/25 ✅ |
 
 ## Decisiones de arquitectura (ADR)

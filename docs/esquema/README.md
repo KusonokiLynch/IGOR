@@ -4,7 +4,7 @@ tipo: esquema
 estado: borrador
 version: 0.1
 actualizado: 2026-12-08
-resumen: "Esquema físico de PostgreSQL del MVP (17 tablas + v_avance_hito), validado en PostgreSQL 17.2 con 25 casos de prueba de restricciones."
+resumen: "Esquema físico de PostgreSQL del MVP (17 tablas + v_avance_hito), validado en PostgreSQL 18.7 (Docker, misma versión que Neon) con 25 casos de prueba de restricciones."
 relacionados: [docs/03-dominio.md, docs/esquema/esquema.sql, docs/esquema/pruebas.sql, aprendizaje/arquitectura/02-esquema-fisico.md]
 ---
 
@@ -34,6 +34,6 @@ Una migración ya aplicada **nunca se edita**: cualquier cambio posterior es una
 
 ## Validación
 
-El 2026-12-08 se corrió en PostgreSQL 17.2 (embebido, el mismo motor mayor que Neon): el DDL corre sin errores y pasan los 25 casos de [pruebas.sql](pruebas.sql). La prueba encontró un error real, que ya está corregido: un `CHECK` con `length(trim(motivo)) > 0` dejaba pasar un motivo **NULL** (ver la lección 2, punto 6).
+El 2026-12-08 se corrió primero en PostgreSQL 17.2 embebido y después en **PostgreSQL 18.7 en Docker** (`postgres:18`, la misma versión que Neon). En los dos el DDL corre sin errores y pasan los 25 casos de [pruebas.sql](pruebas.sql). La prueba encontró un error real, que ya está corregido: un `CHECK` con `length(trim(motivo)) > 0` dejaba pasar un motivo **NULL** (ver la lección 2, punto 6).
 
 En T-10.2 estos casos se convierten en tests de integración con Testcontainers, que corren en CI contra las migraciones reales.

@@ -2,7 +2,17 @@
 
 Registro de avances y decisiones, del más reciente al más antiguo.
 
+## 2026-12-09
+- **Workflow de CI/CD armado (T-10.1), en revisión:** `.github/workflows/ci.yml` prueba back y front, manda la cobertura a Sonar y, en `main`, publica el front en Vercel. El despliegue del back queda apagado (variable `DESPLEGAR_BACKEND`) hasta retirar MongoDB. `.sonarcloud.properties` pasó a `sonar-project.properties`. Los secretos ya están en GitHub y el análisis automático de Sonar se apaga para usar el del workflow.
+- **Frontend publicado en Vercel:** <https://igor-two-amber.vercel.app>. Base con React, Vite y MUI (inicio, 404, tests) en el PR #7 (fusionado). La primera vez se publicó con la CLI; en adelante lo hará el workflow.
+- **T-10.2 implementada:** `docker-compose.yml` (PostgreSQL 18), Flyway con la V1, datos de ejemplo del perfil `dev` y 14 tests con Testcontainers. El código de Mongo sigue hasta T-10.3.
+- **Librería de componentes: MUI**, elegida por el dueño frente a Mantine. Registrado en el ADR-0002; se usa a partir de T-10.4.
+
 ## 2026-12-08
+- **Docker Desktop funcionando** (motor 29.10.1, WSL 2). Se alineó todo a **PostgreSQL 18**: Neon resultó ser 18.7, así que desarrollo y tests usan `postgres:18` (también 18.7). El esquema se volvió a validar en ese contenedor y pasaron los 25/25 casos. Se corrigieron el ADR-0004 (base `neondb`, no `igor`), el esquema, su README y el contexto.
+- **Neon creado** en la cuenta del dueño: PostgreSQL 18.7 (base `neondb`), región Ohio (AWS US East 2). Render tendrá que quedar en la misma región. El prompt de conexión que ofrece Neon no se siguió: la app se conecta recién en T-10.5 y la cadena de conexión vive solo en `C:\Tokens\neon.txt` y en Render.
+- **Desarrollo con Docker** (PostgreSQL 18 + Testcontainers) en lugar de una rama de Neon: los tests la necesitan igual, permite reiniciar la base sin miedo y no gasta horas de Neon. El equipo tiene 32 GB de RAM, virtualización y WSL.
+- PR #6 fusionado. **Quality Gate de `main` en verde**: fiabilidad A, seguridad A, mantenibilidad A, hotspots revisados 100 % en el código nuevo. El código heredado queda como línea base (versión 0.1.0).
 - **Esquema validado** en PostgreSQL 17.2 embebido: el DDL corre y pasan los 25 casos de `docs/esquema/pruebas.sql`. La prueba encontró un error real: `CHECK (... OR length(trim(motivo)) > 0)` dejaba pasar un motivo NULL (un CHECK con resultado NULL se aprueba). Corregido con `coalesce`. Explicado en la lección 2.
 - `esquema.sql` adjunto en Jira **SCRUM-53** (T-10.2), con un comentario de resumen. Backlog sincronizado: HU-3.8 creada como **SCRUM-63**, 57 issues actualizados.
 - **El repo es ahora la bóveda de Obsidian.** Configuración pensada para que los agentes naveguen leyendo lo mínimo:

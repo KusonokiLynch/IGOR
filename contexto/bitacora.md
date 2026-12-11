@@ -2,6 +2,9 @@
 
 Registro de avances y decisiones, del más reciente al más antiguo.
 
+## 2026-12-11
+- **PR #8 abierto** (`feat/t-10.1-ci`): primera corrida del CI en verde (tests y calidad ✅, análisis de Sonar ✅). Los despliegues salieron como "omitidos", como se esperaba: solo corren al fusionar a `main`. El token de GitHub necesitó el permiso `workflow` para poder subir `.github/workflows/`.
+
 ## 2026-12-09
 - **Workflow de CI/CD armado (T-10.1), en revisión:** `.github/workflows/ci.yml` prueba back y front, manda la cobertura a Sonar y, en `main`, publica el front en Vercel. El despliegue del back queda apagado (variable `DESPLEGAR_BACKEND`) hasta retirar MongoDB. `.sonarcloud.properties` pasó a `sonar-project.properties`. Los secretos ya están en GitHub y el análisis automático de Sonar se apaga para usar el del workflow.
 - **Frontend publicado en Vercel:** <https://igor-two-amber.vercel.app>. Base con React, Vite y MUI (inicio, 404, tests) en el PR #7 (fusionado). La primera vez se publicó con la CLI; en adelante lo hará el workflow.

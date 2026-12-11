@@ -9,7 +9,6 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 
 /**
  * Seguridad base de la API (T-10.3).
@@ -17,8 +16,10 @@ import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
  * <ul>
  *   <li>Sesión con cookie (RNF-SEG-06): el front y la API comparten dominio gracias al
  *       reenvío de /api en Vercel (ADR 0004), así que no hace falta CORS.</li>
- *   <li>CSRF activo: la API deja el token en la cookie XSRF-TOKEN y el front lo
- *       devuelve en la cabecera X-XSRF-TOKEN en cada POST, PUT, PATCH o DELETE.</li>
+ *   <li>CSRF activo con la configuración por defecto de Spring: el token vive en la
+ *       sesión del servidor, el front lo pide a /api/csrf y lo manda en la cabecera
+ *       X-CSRF-TOKEN en cada POST, PUT, PATCH o DELETE. No va en una cookie legible
+ *       por JavaScript.</li>
  *   <li>Todo exige sesión salvo lo público de abajo (RNF-SEG-01). El permiso por rol
  *       se pone en cada endpoint con {@code @PreAuthorize}.</li>
  * </ul>
@@ -37,9 +38,6 @@ class SeguridadConfig {
                         // A /error llega Spring cuando algo falla fuera de un controlador.
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated())
-                .csrf(csrf -> csrf
-                        .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
-                        .csrfTokenRequestHandler(new CsrfParaSpa()))
                 .exceptionHandling(errores -> errores
                         .authenticationEntryPoint(respuestas)
                         .accessDeniedHandler(respuestas))

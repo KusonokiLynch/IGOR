@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.igor.basedatos.PostgresTest;
 
 import jakarta.validation.Valid;
@@ -27,6 +28,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
@@ -45,6 +47,9 @@ class ApiBaseTest {
 
     @Autowired
     private MockMvc mvc;
+
+    @Autowired
+    private ObjectMapper json;
 
     @Test
     @DisplayName("la salud es pública y no da detalles")
@@ -75,13 +80,25 @@ class ApiBaseTest {
     }
 
     @Test
-    @DisplayName("/api/csrf deja el token en la cookie XSRF-TOKEN")
+    @DisplayName("/api/csrf entrega el token en el cuerpo, no en una cookie")
     void entregaCsrf() throws Exception {
         mvc.perform(get("/api/csrf"))
-                .andExpect(status().isNoContent())
-                .andExpect(cookie().exists("XSRF-TOKEN"))
-                // El front tiene que poder leerla con JavaScript.
-                .andExpect(cookie().httpOnly("XSRF-TOKEN", false));
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.headerName").value("X-CSRF-TOKEN"))
+                .andExpect(jsonPath("$.token").isNotEmpty())
+                .andExpect(cookie().doesNotExist("XSRF-TOKEN"));
+    }
+
+    @Test
+    @WithMockUser
+    @DisplayName("un POST con un token CSRF inventado se rechaza con 403")
+    void postConCsrfFalso() throws Exception {
+        var csrf = pedirCsrf();
+        mvc.perform(post("/api/prueba/persona").session(csrf.sesion()).header("X-CSRF-TOKEN", "inventado")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"nombre\":\"Ana\",\"correo\":\"ana@ejemplo.co\"}"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.title").value("Token CSRF inválido"));
     }
 
     @Test
@@ -97,7 +114,7 @@ class ApiBaseTest {
 
     @Test
     @WithMockUser
-    @DisplayName("un POST con la cookie XSRF-TOKEN copiada en la cabecera X-XSRF-TOKEN pasa")
+    @DisplayName("un POST con el token de /api/csrf en la cabecera pasa")
     void postConCsrf() throws Exception {
         mvc.perform(postConCsrf("/api/prueba/persona").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"nombre\":\"Ana\",\"correo\":\"ana@ejemplo.co\"}"))
@@ -190,15 +207,24 @@ class ApiBaseTest {
         assertThat(claves.matches("una-clave-larga", hash)).isTrue();
     }
 
+    private record Csrf(MockHttpSession sesion, String cabecera, String token) {
+    }
+
+    /** Lo mismo que hará el front: pedir el token a /api/csrf dentro de su sesión. */
+    private Csrf pedirCsrf() throws Exception {
+        var resultado = mvc.perform(get("/api/csrf")).andReturn();
+        var cuerpo = json.readTree(resultado.getResponse().getContentAsString());
+        return new Csrf((MockHttpSession) resultado.getRequest().getSession(),
+                cuerpo.get("headerName").asText(), cuerpo.get("token").asText());
+    }
+
     /**
-     * Hace lo mismo que hará el front: pide /api/csrf, lee la cookie XSRF-TOKEN y la
-     * devuelve en la cabecera. (No se usa csrf() de spring-security-test porque cambia
-     * el repositorio de tokens de todo el contexto y engaña a los demás tests.)
+     * POST con el token en la cabecera. (No se usa csrf() de spring-security-test porque
+     * cambia el repositorio de tokens de todo el contexto y engaña a los demás tests.)
      */
     private MockHttpServletRequestBuilder postConCsrf(String url) throws Exception {
-        var cookieCsrf = mvc.perform(get("/api/csrf")).andReturn().getResponse().getCookie("XSRF-TOKEN");
-        assertThat(cookieCsrf).isNotNull();
-        return post(url).cookie(cookieCsrf).header("X-XSRF-TOKEN", cookieCsrf.getValue());
+        var csrf = pedirCsrf();
+        return post(url).session(csrf.sesion()).header(csrf.cabecera(), csrf.token());
     }
 
     record Persona(@NotBlank String nombre, @Email String correo) {

@@ -2,6 +2,13 @@
 
 Registro de avances y decisiones, del más reciente al más antiguo.
 
+## 2026-12-11
+- **T-10.3 en revisión (rama `feat/t-10.3-api`): se retiró el código viejo** (Mongo, Thymeleaf, correo con Gmail/Brevo, PDF; 56 clases y 35 plantillas). Sigue disponible en el historial de git y descrito en `docs/legado/`. El back ya no depende de MongoDB.
+- **Esqueleto de la API:** `com.igor.compartido` con la seguridad base (todo exige sesión salvo `/api/salud` y `/api/csrf`; permisos por rol con `@PreAuthorize`; cookie de sesión HttpOnly, Secure, SameSite=Lax, 30 min), CSRF con el token guardado en la sesión del servidor (el front lo pide a `/api/csrf` y lo manda en la cabecera `X-CSRF-TOKEN`), contraseñas con BCrypt, errores en Problem Details sin stack traces y Swagger en `/api/docs/ui` solo con el perfil `dev`. Sin CORS: Vercel reenvía `/api` (ADR 0004). 16 tests nuevos (30 en total) y 100 % de cobertura en el código nuevo.
+- **CSRF sin cookie legible por JavaScript:** Sonar marcó la cookie `XSRF-TOKEN` (no HttpOnly, regla S3330). En vez de aceptar la excepción, el dueño eligió guardar el token en la sesión y entregarlo en el cuerpo de `/api/csrf`. Quality Gate sin issues aceptados. Consecuencia para el front: pedir el token al arrancar y otra vez después de iniciar o cerrar sesión.
+- **PR #8 fusionado:** el workflow publicó el front en Vercel por primera vez él solo.
+- **PR #8 abierto** (`feat/t-10.1-ci`): primera corrida del CI en verde (tests y calidad ✅, análisis de Sonar ✅). Los despliegues salieron como "omitidos", como se esperaba: solo corren al fusionar a `main`. El token de GitHub necesitó el permiso `workflow` para poder subir `.github/workflows/`.
+
 ## 2026-12-09
 - **Workflow de CI/CD armado (T-10.1), en revisión:** `.github/workflows/ci.yml` prueba back y front, manda la cobertura a Sonar y, en `main`, publica el front en Vercel. El despliegue del back queda apagado (variable `DESPLEGAR_BACKEND`) hasta retirar MongoDB. `.sonarcloud.properties` pasó a `sonar-project.properties`. Los secretos ya están en GitHub y el análisis automático de Sonar se apaga para usar el del workflow.
 - **Frontend publicado en Vercel:** <https://igor-two-amber.vercel.app>. Base con React, Vite y MUI (inicio, 404, tests) en el PR #7 (fusionado). La primera vez se publicó con la CLI; en adelante lo hará el workflow.

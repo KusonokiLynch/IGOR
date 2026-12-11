@@ -93,8 +93,8 @@ jobs:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
-  # Apagado hasta que la API ya no dependa de MongoDB. Se enciende creando en
-  # GitHub la variable DESPLEGAR_BACKEND = true (T-10.5).
+  # Apagado hasta conectar la API a Neon en Render (T-10.5). Se enciende creando
+  # en GitHub la variable DESPLEGAR_BACKEND = true.
   desplegar-backend:
     name: Desplegar backend (Render)
     needs: calidad

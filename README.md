@@ -24,8 +24,8 @@ Cada parte se compila, se prueba y se despliega por separado, pero viven en el m
 
 | Capa | Tecnología |
 |------|------------|
-| Backend | Spring Boot 3.5, Spring Security, Spring Data JPA |
-| Base de datos | PostgreSQL + Flyway *(migración desde MongoDB en curso)* |
+| Backend | API REST con Spring Boot 3.5, Spring Security (sesión + CSRF), Spring Data JPA, OpenAPI |
+| Base de datos | PostgreSQL 18 + Flyway |
 | Frontend | React + TypeScript + Vite |
 | Calidad | SonarQube Cloud: cobertura ≥ 90 % y duplicación < 1 % en código nuevo |
 | Despliegue | Render (API) · Neon (BD) · Vercel (frontend) — *propuesta* |
@@ -34,20 +34,20 @@ Las decisiones y sus motivos están en [docs/decisiones/](docs/decisiones/).
 
 ## Backend
 
-```bash
-cd backend
-cp .env.example .env        # rellena los valores
-./mvnw spring-boot:run      # Windows: mvnw.cmd spring-boot:run
-./mvnw test
-```
-
-Con Docker:
+Necesita Docker: la base de datos de desarrollo y los tests corren en contenedores.
 
 ```bash
+cp .env.example .env              # en la raíz; elige una contraseña
+docker compose up -d              # PostgreSQL 18 local
 cd backend
-docker build -t igor-api .
-docker run --env-file .env -p 8080:8080 igor-api
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev   # Windows: mvnw.cmd
+./mvnw verify                     # tests (levantan su propio PostgreSQL)
 ```
+
+Con el perfil `dev`:
+
+- Salud: <http://localhost:8080/api/salud>
+- Documentación de la API (Swagger): <http://localhost:8080/api/docs/ui>
 
 ## Gestión del proyecto
 

@@ -22,6 +22,8 @@ replay_pid*
 .env
 .env.*
 !.env.example
+# Variables del sistema viejo (Mongo, correo, Google): solo en local, fuera de git.
+backend/.env.example
 credentials.json
 client_secret*.json
 google-credentials.json

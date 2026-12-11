@@ -8,7 +8,8 @@ export default defineConfig({
     setupFiles: './src/test/setup.ts',
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'lcov'],
+      // projectRoot: Sonar analiza desde la raíz del repo, no desde frontend/.
+      reporter: ['text', ['lcov', { projectRoot: '..' }]],
       include: ['src/**/*.{ts,tsx}'],
       // Sin lógica: solo arranca la app.
       exclude: ['src/main.tsx', 'src/test/**', 'src/**/*.test.tsx'],

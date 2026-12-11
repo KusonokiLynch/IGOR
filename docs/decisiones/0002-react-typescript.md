@@ -26,4 +26,4 @@ relacionados: [docs/decisiones/0001-api-rest-y-spa.md]
 
 ## Consecuencias
 - El dueño del producto todavía no conoce React, así que cada concepto nuevo se documenta en `aprendizaje/`.
-- La librería de componentes y estilos sigue pendiente: Tailwind se dejó de lado y las candidatas son MUI y Mantine.
+- La librería de componentes y estilos es **MUI** (elegida el 2026-12-09 frente a Mantine; Tailwind ya se había dejado de lado). IGOR tiene muchas listas y MUI ofrece su Data Grid; además es la más pedida en ofertas de React y la que más ejemplos tiene para aprender. A cambio, personalizar los estilos cuesta más.

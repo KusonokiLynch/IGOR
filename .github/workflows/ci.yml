@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Por defecto, el workflow solo puede leer el código.
+permissions:
+  contents: read
+
+# En un PR, un push nuevo cancela la revisión anterior. En main no se cancela
+# nada, para no dejar un despliegue a medias.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  calidad:
+    name: Tests y calidad
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Las acciones se fijan por SHA: una etiqueta se puede mover, un SHA no.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # Sonar necesita el historial para saber qué código es nuevo.
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # Los tests usan un PostgreSQL real: el runner ya trae Docker para Testcontainers.
+      - name: Backend · tests y cobertura
+        working-directory: backend
+        run: sh mvnw -B -ntp verify dependency:copy-dependencies -DoutputDirectory=target/libs
+
+      - name: Frontend · dependencias
+        working-directory: frontend
+        run: npm ci
+
+      - name: Frontend · lint
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Frontend · tests y cobertura
+        working-directory: frontend
+        run: npm run coverage
+
+      - name: Frontend · build
+        working-directory: frontend
+        run: npm run build
+
+      # Falla si no se cumple el Quality Gate (ADR-0005).
+      - name: SonarQube Cloud
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  desplegar-frontend:
+    name: Desplegar frontend (Vercel)
+    needs: calidad
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: frontend
+      url: https://igor-two-amber.vercel.app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Publicar
+        working-directory: frontend
+        run: npx --yes vercel@68.9.0 deploy --prod --yes
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+  # Apagado hasta que la API ya no dependa de MongoDB. Se enciende creando en
+  # GitHub la variable DESPLEGAR_BACKEND = true (T-10.5).
+  desplegar-backend:
+    name: Desplegar backend (Render)
+    needs: calidad
+    if: github.event_name == 'push' && vars.DESPLEGAR_BACKEND == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: backend
+    steps:
+      - name: Avisar a Render
+        run: curl --fail --silent --show-error -X POST "$RENDER_DEPLOY_HOOK"
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}

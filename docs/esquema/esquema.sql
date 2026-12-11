@@ -1,5 +1,5 @@
 -- =====================================================================
--- IGOR · Esquema de la base de datos (PostgreSQL 17)
+-- IGOR · Esquema de la base de datos (PostgreSQL 18)
 -- =====================================================================
 -- Estado: borrador v0.1 (2026-12-07). Diseño completo del MVP.
 --

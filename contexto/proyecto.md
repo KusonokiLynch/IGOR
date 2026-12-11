@@ -1,7 +1,7 @@
 # IGOR — Estado del proyecto
 
 > Este archivo se actualiza cada vez que algo cambia. El registro por fecha está en [bitacora.md](bitacora.md).
-> **Última actualización:** 2026-12-08 (esquema de la BD y bóveda de Obsidian)
+> **Última actualización:** 2026-12-09 (frontend en Vercel; T-10.2 implementada)
 
 ## Qué es
 Plataforma web para **agencias de software** que gestionan con sus clientes externos todo el ciclo de un proyecto: solicitud → evaluación → proyecto → planificación (hitos y tareas) → entregables → cierre, con historial automático y KPI. La visión completa está en [docs/01-vision.md](../docs/01-vision.md).
@@ -43,7 +43,7 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 | `docs/documentacion-inicial` | Visión, ADRs, backlog y script de Jira | ✅ Fusionada (PR #2) |
 | `chore/monorepo` | Backend movido a `backend/`, README de monorepo, E1 replanteada y `contexto/` | ✅ Fusionada (PR #4) |
 | `docs/rescate-legado` | Rescate del IGOR original, 02-requisitos, 03-dominio, ADR 0006, Sonar 0.1.0 | ✅ Fusionada (PR #5) |
-| `docs/esquema-bd` | Esquema de la BD validado, 4 huecos decididos, HU-3.8, lección 2, bóveda de Obsidian + `CLAUDE.md` | 🔍 PR #6 abierto |
+| `docs/esquema-bd` | Esquema de la BD validado, 4 huecos decididos, HU-3.8, lección 2, bóveda de Obsidian + `CLAUDE.md` | ✅ Fusionada (PR #6) |
 
 ## Sprint actual
 **Sprint 0** (2026-12-03 → 2026-12-17)
@@ -65,7 +65,7 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 | 01 · Visión | v0.3 ✅ (con riesgos) |
 | 02 · Requisitos | Borrador v0.1 ✅ (33 RNF medibles + matriz de autorización) |
 | 03 · Dominio | Borrador v0.2 ✅ (glosario, reglas, ciclos de vida, ER alineado con el esquema) |
-| Esquema de la BD (`docs/esquema/`) | v0.1 ✅ — 17 tablas + vista, validado en PostgreSQL 17.2 (25/25 pruebas); adjunto en SCRUM-53 |
+| Esquema de la BD (`docs/esquema/`) | v0.1 ✅ — 17 tablas + vista, validado en PostgreSQL 18.7 (25/25 pruebas, misma versión que Neon); adjunto en SCRUM-53 |
 | Aprendizaje (`aprendizaje/`, sección aparte en la raíz) | Arquitectura: lección 1 (relaciones de la BD) y 2 (del dominio al esquema físico) · IA: lección 1 (documentación para agentes) · Ruta de 9 lecciones de arquitectura |
 | 04 · Arquitectura | Pendiente — es el tema en el que más se quiere aprender; se escribirá en formato de enseñanza |
 | 05 · Calidad | Pendiente |
@@ -75,11 +75,13 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 ## Pendientes y riesgos
 - 🔴 **Credenciales filtradas** en el historial público de git. **Gmail y Google OAuth** siguen pendientes de rotar (solo el dueño de las cuentas puede hacerlo). La de **MongoDB Atlas** deja de ser un riesgo si se confirma que el cluster fue eliminado (tarea T-10.6, SCRUM-57).
 - 🟠 Render: el build del monorepo funciona, pero la app vieja no tiene base de datos: el cluster de MongoDB ya no existe en DNS (probablemente eliminado). Queda caída hasta el backend nuevo (T-10.5). **Despliegue en pausa** hasta revisar los diagramas.
-- 🟡 **`main` en rojo en Sonar** hasta la próxima fusión: el análisis con la versión 0.1.0 (PR #5) fue la línea base; el siguiente análisis compara contra ella.
+- ✅ **Quality Gate de `main` en verde** desde la fusión del PR #6 (2026-12-08). Los hotspots heredados quedaron fuera del código nuevo gracias a la línea base 0.1.0.
 - 🟡 SonarQube Cloud usa el análisis automático y el gate por defecto ("Sonar way"), sin cobertura. Para exigir 90 % hay que pasar el análisis a CI (T-10.1).
 - ✅ Huecos del rescate: **decididos los 12** (2026-12-07) y sincronizados con Jira (HU-3.8 = SCRUM-63).
 - 🟡 **ADR 0006 propuesto:** archivos de entregables en Cloudflare R2 (el disco de Render se borra y Neon tiene 1 GB). Falta la aprobación del dueño. Antes de E6.
 - 📌 **Bóveda de Obsidian = este repo.** Abrir en Obsidian la carpeta raíz del repo ("Abrir carpeta como bóveda"); la configuración ya está en `.obsidian/app.json`. Las reglas para agentes están en `CLAUDE.md`.
-- 🟡 Elegir la librería de componentes de React (candidatas: MUI y Mantine).
-- 🟡 Base de datos para desarrollo local (se decide al arrancar T-10.2): instalar Docker Desktop y levantar Postgres con docker-compose, o usar una rama de desarrollo de Neon. Neon se crea en la **cuenta propia del dueño** y en la misma región que Render.
+- ✅ Librería de componentes de React: **MUI** (2026-12-09, ver ADR-0002).
+- 🟡 **Frontend en Vercel:** <https://igor-two-amber.vercel.app> (proyecto `igor`). Lo publicará el workflow de CI (T-10.1); no hace falta conectar GitHub en Vercel.
+- ✅ **Base de datos de desarrollo decidida (2026-12-08): Docker** (PostgreSQL 18 con docker-compose) y Testcontainers para los tests. Docker Desktop instalado y funcionando (2026-12-08).
+- ✅ **Neon creado** (2026-12-08): cuenta del dueño, PostgreSQL 18.7 (base `neondb`), región AWS US East 2 (Ohio). Solo producción; se conecta en T-10.5. **Render debe quedar en Ohio.** Detalle en ADR-0004.
 - 🟡 Render sigue apuntando a la raíz del repo: después de fusionar el monorepo hay que cambiar su **Root Directory** a `backend`.

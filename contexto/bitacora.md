@@ -3,6 +3,9 @@
 Registro de avances y decisiones, del más reciente al más antiguo.
 
 ## 2026-12-11
+- **T-10.3 en revisión (rama `feat/t-10.3-api`): se retiró el código viejo** (Mongo, Thymeleaf, correo con Gmail/Brevo, PDF; 56 clases y 35 plantillas). Sigue disponible en el historial de git y descrito en `docs/legado/`. El back ya no depende de MongoDB.
+- **Esqueleto de la API:** `com.igor.compartido` con la seguridad base (todo exige sesión salvo `/api/salud` y `/api/csrf`; permisos por rol con `@PreAuthorize`; cookie de sesión HttpOnly, Secure, SameSite=Lax, 30 min), CSRF para SPA (cookie `XSRF-TOKEN` → cabecera `X-XSRF-TOKEN`), contraseñas con BCrypt, errores en Problem Details sin stack traces y Swagger en `/api/docs/ui` solo con el perfil `dev`. Sin CORS: Vercel reenvía `/api` (ADR 0004). 15 tests nuevos (29 en total) y 100 % de cobertura en el código nuevo.
+- **PR #8 fusionado:** el workflow publicó el front en Vercel por primera vez él solo.
 - **PR #8 abierto** (`feat/t-10.1-ci`): primera corrida del CI en verde (tests y calidad ✅, análisis de Sonar ✅). Los despliegues salieron como "omitidos", como se esperaba: solo corren al fusionar a `main`. El token de GitHub necesitó el permiso `workflow` para poder subir `.github/workflows/`.
 
 ## 2026-12-09

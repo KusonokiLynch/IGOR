@@ -1,7 +1,7 @@
 # IGOR — Estado del proyecto
 
 > Este archivo se actualiza cada vez que algo cambia. El registro por fecha está en [bitacora.md](bitacora.md).
-> **Última actualización:** 2026-12-09 (frontend en Vercel; T-10.2 implementada)
+> **Última actualización:** 2026-12-11 (CI/CD en `main`; T-10.3 en revisión: código viejo retirado y esqueleto de la API)
 
 ## Qué es
 Plataforma web para **agencias de software** que gestionan con sus clientes externos todo el ciclo de un proyecto: solicitud → evaluación → proyecto → planificación (hitos y tareas) → entregables → cierre, con historial automático y KPI. La visión completa está en [docs/01-vision.md](../docs/01-vision.md).
@@ -11,8 +11,8 @@ Nació como proyecto de grado del SENA (Spring MVC + MongoDB + Thymeleaf). Ahora
 ## Stack decidido
 | Capa | Tecnología | ADR |
 |------|------------|-----|
-| Backend | Spring Boot 3.5 (Java 21) como API REST, organizado por módulos | [0001](../docs/decisiones/0001-api-rest-y-spa.md) |
-| Frontend | React + TypeScript + Vite (sin Tailwind; librería de componentes por definir) | [0002](../docs/decisiones/0002-react-typescript.md) |
+| Backend | Spring Boot 3.5 (Java 21) como API REST, organizado por módulos; sesión con cookie + CSRF, errores en Problem Details, Swagger en dev | [0001](../docs/decisiones/0001-api-rest-y-spa.md) |
+| Frontend | React + TypeScript + Vite + MUI | [0002](../docs/decisiones/0002-react-typescript.md) |
 | Base de datos | PostgreSQL + JPA + Flyway, arrancando sin datos | [0003](../docs/decisiones/0003-postgresql.md) |
 | Despliegue | Render (API) + Neon (BD) + Vercel (frontend) — *propuesta* | [0004](../docs/decisiones/0004-despliegue.md) |
 | Calidad | SonarQube Cloud: cobertura ≥ 90 %, duplicación < 1 % en código nuevo | [0005](../docs/decisiones/0005-quality-gate.md) |
@@ -28,8 +28,8 @@ Nació como proyecto de grado del SENA (Spring MVC + MongoDB + Thymeleaf). Ahora
 
 ## Estructura del repo (monorepo)
 ```
-backend/    API Spring Boot (antes en la raíz)
-frontend/   React + TypeScript (se crea en T-10.4)
+backend/    API Spring Boot: com.igor.compartido (seguridad, errores) + un paquete por módulo
+frontend/   React + TypeScript + MUI
 docs/          documentación del producto
 aprendizaje/   lecciones (arquitectura, IA, React)
 contexto/  scripts/
@@ -44,7 +44,8 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 | `chore/monorepo` | Backend movido a `backend/`, README de monorepo, E1 replanteada y `contexto/` | ✅ Fusionada (PR #4) |
 | `docs/rescate-legado` | Rescate del IGOR original, 02-requisitos, 03-dominio, ADR 0006, Sonar 0.1.0 | ✅ Fusionada (PR #5) |
 | `docs/esquema-bd` | Esquema de la BD validado, 4 huecos decididos, HU-3.8, lección 2, bóveda de Obsidian + `CLAUDE.md` | ✅ Fusionada (PR #6) |
-| `feat/t-10.1-ci` | Workflow de CI/CD (T-10.1) y PostgreSQL con Flyway (T-10.2) | 🔄 PR #8 abierto, CI en verde |
+| `feat/t-10.1-ci` | Workflow de CI/CD (T-10.1) y PostgreSQL con Flyway (T-10.2) | ✅ Fusionada (PR #8) |
+| `feat/t-10.3-api` | Retiro del código viejo (Mongo, Thymeleaf, correo) y esqueleto de la API (T-10.3) | 🔄 En revisión |
 
 ## Sprint actual
 **Sprint 0** (2026-12-03 → 2026-12-17)
@@ -75,14 +76,14 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 
 ## Pendientes y riesgos
 - 🔴 **Credenciales filtradas** en el historial público de git. **Gmail y Google OAuth** siguen pendientes de rotar (solo el dueño de las cuentas puede hacerlo). La de **MongoDB Atlas** deja de ser un riesgo si se confirma que el cluster fue eliminado (tarea T-10.6, SCRUM-57).
-- 🟠 Render: el build del monorepo funciona, pero la app vieja no tiene base de datos: el cluster de MongoDB ya no existe en DNS (probablemente eliminado). Queda caída hasta el backend nuevo (T-10.5). **Despliegue en pausa** hasta revisar los diagramas.
+- 🟠 Render: sigue con la app vieja caída (su cluster de MongoDB ya no existe). Con T-10.3 el back ya no depende de Mongo; falta conectarlo a Neon y publicarlo (T-10.5).
 - ✅ **Quality Gate de `main` en verde** desde la fusión del PR #6 (2026-12-08). Los hotspots heredados quedaron fuera del código nuevo gracias a la línea base 0.1.0.
-- 🟡 SonarQube Cloud usa el análisis automático y el gate por defecto ("Sonar way"), sin cobertura. Para exigir 90 % hay que pasar el análisis a CI (T-10.1).
+- 🟡 SonarQube Cloud ya analiza desde el CI con cobertura (T-10.1), pero con el gate por defecto ("Sonar way": 80 %). Falta crear el gate propio de 90 % (ADR 0005).
 - ✅ Huecos del rescate: **decididos los 12** (2026-12-07) y sincronizados con Jira (HU-3.8 = SCRUM-63).
 - 🟡 **ADR 0006 propuesto:** archivos de entregables en Cloudflare R2 (el disco de Render se borra y Neon tiene 1 GB). Falta la aprobación del dueño. Antes de E6.
 - 📌 **Bóveda de Obsidian = este repo.** Abrir en Obsidian la carpeta raíz del repo ("Abrir carpeta como bóveda"); la configuración ya está en `.obsidian/app.json`. Las reglas para agentes están en `CLAUDE.md`.
 - ✅ Librería de componentes de React: **MUI** (2026-12-09, ver ADR-0002).
-- 🟡 **Frontend en Vercel:** <https://igor-two-amber.vercel.app> (proyecto `igor`). Lo publicará el workflow de CI (T-10.1); no hace falta conectar GitHub en Vercel.
+- ✅ **Frontend en Vercel:** <https://igor-two-amber.vercel.app> (proyecto `igor`). Lo publica el workflow en cada fusión a `main` (primera vez: PR #8, 2026-12-11). No conectar GitHub en Vercel: publicaría dos veces.
 - ✅ **Base de datos de desarrollo decidida (2026-12-08): Docker** (PostgreSQL 18 con docker-compose) y Testcontainers para los tests. Docker Desktop instalado y funcionando (2026-12-08).
 - ✅ **Neon creado** (2026-12-08): cuenta del dueño, PostgreSQL 18.7 (base `neondb`), región AWS US East 2 (Ohio). Solo producción; se conecta en T-10.5. **Render debe quedar en Ohio.** Detalle en ADR-0004.
 - 🟡 Render sigue apuntando a la raíz del repo: después de fusionar el monorepo hay que cambiar su **Root Directory** a `backend`.

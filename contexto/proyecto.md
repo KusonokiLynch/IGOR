@@ -1,7 +1,7 @@
 # IGOR — Estado del proyecto
 
 > Este archivo se actualiza cada vez que algo cambia. El registro por fecha está en [bitacora.md](bitacora.md).
-> **Última actualización:** 2026-12-11 (CI/CD en `main`; T-10.3 en revisión: código viejo retirado y esqueleto de la API)
+> **Última actualización:** 2026-12-15 (pantallas del Sprint 0 en revisión y mockups adjuntos en Jira; T-10.5 en espera de la key de Render)
 
 ## Qué es
 Plataforma web para **agencias de software** que gestionan con sus clientes externos todo el ciclo de un proyecto: solicitud → evaluación → proyecto → planificación (hitos y tareas) → entregables → cierre, con historial automático y KPI. La visión completa está en [docs/01-vision.md](../docs/01-vision.md).
@@ -20,6 +20,7 @@ Nació como proyecto de grado del SENA (Spring MVC + MongoDB + Thymeleaf). Ahora
 ## Dónde está cada cosa
 | Qué | Dónde |
 |-----|-------|
+| Mockups | Adjuntos en cada historia de Jira (no van en el repo) |
 | Código | `github.com/KusonokiLynch/IGOR` (repo **público**) |
 | Backlog | Jira `kusonoki.atlassian.net`, proyecto IGOR (clave `SCRUM`) |
 | Fuente del backlog | [docs/historias/backlog.md](../docs/historias/backlog.md), se sincroniza con `scripts/jira-cargar-backlog.ps1` |
@@ -45,7 +46,8 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 | `docs/rescate-legado` | Rescate del IGOR original, 02-requisitos, 03-dominio, ADR 0006, Sonar 0.1.0 | ✅ Fusionada (PR #5) |
 | `docs/esquema-bd` | Esquema de la BD validado, 4 huecos decididos, HU-3.8, lección 2, bóveda de Obsidian + `CLAUDE.md` | ✅ Fusionada (PR #6) |
 | `feat/t-10.1-ci` | Workflow de CI/CD (T-10.1) y PostgreSQL con Flyway (T-10.2) | ✅ Fusionada (PR #8) |
-| `feat/t-10.3-api` | Retiro del código viejo (Mongo, Thymeleaf, correo) y esqueleto de la API (T-10.3) | 🔄 En revisión |
+| `feat/t-10.3-api` | Retiro del código viejo (Mongo, Thymeleaf, correo) y esqueleto de la API (T-10.3) | ✅ Fusionada (PR #9) |
+| `feat/e1-pantallas` | Pantallas del Sprint 0 (HU-1.1 a HU-1.5) con API simulada | 🔄 En revisión |
 
 ## Sprint actual
 **Sprint 0** (2026-12-03 → 2026-12-17)
@@ -53,11 +55,11 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 
 | Historia | Jira | Estado |
 |----------|------|--------|
-| HU-1.1 Crear cuenta | SCRUM-60 | Por hacer |
-| HU-1.2 Activar cuenta | SCRUM-7 | Por hacer |
-| HU-1.3 Iniciar y cerrar sesión | SCRUM-6 | Por hacer |
-| HU-1.4 Panel de inicio según el rol | SCRUM-59 | Por hacer |
-| HU-1.5 Recuperar contraseña | SCRUM-8 | Por hacer |
+| HU-1.1 Crear cuenta | SCRUM-60 | Mockup y pantalla listos; falta la API |
+| HU-1.2 Activar cuenta | SCRUM-7 | Mockup y pantalla listos; falta la API |
+| HU-1.3 Iniciar y cerrar sesión | SCRUM-6 | Mockup y pantalla listos; falta la API |
+| HU-1.4 Panel de inicio según el rol | SCRUM-59 | Mockup y pantalla listos; falta la API |
+| HU-1.5 Recuperar contraseña | SCRUM-8 | Mockup y pantalla listos; falta la API |
 
 > Las historias necesitan la base técnica de E10 (CI con Quality Gate, Postgres + Flyway, esqueleto de la API y del frontend). **Pendiente decidir** si esas tareas entran al Sprint 0.
 
@@ -75,6 +77,8 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 | Rescate del IGOR original (`docs/legado/`) | v1 ✅ — 3 informes detallados + resumen |
 
 ## Pendientes y riesgos
+- 🟡 **Backlog y Jira por actualizar:** las dos decisiones del 2026-12-15 (ver bitácora) cambian HU-1.1 y HU-1.3, y todavía no están en `backlog.md` ni en Jira.
+- 🟡 RNF-USA-06 a medias: solo los nombres de roles, estados y documentos están centralizados (`frontend/src/textos.ts`); el resto de los textos vive en cada página.
 - 🔴 **Credenciales filtradas** en el historial público de git. **Gmail y Google OAuth** siguen pendientes de rotar (solo el dueño de las cuentas puede hacerlo). La de **MongoDB Atlas** deja de ser un riesgo si se confirma que el cluster fue eliminado (tarea T-10.6, SCRUM-57).
 - 🟠 Render: sigue con la app vieja caída (su cluster de MongoDB ya no existe). Con T-10.3 el back ya no depende de Mongo; falta conectarlo a Neon y publicarlo (T-10.5).
 - ✅ **Quality Gate de `main` en verde** desde la fusión del PR #6 (2026-12-08). Los hotspots heredados quedaron fuera del código nuevo gracias a la línea base 0.1.0.

@@ -1,18 +1,6 @@
-import { ThemeProvider } from '@mui/material/styles'
-import { fireEvent, render, screen } from '@testing-library/react'
-import { createMemoryRouter, RouterProvider } from 'react-router'
+import { fireEvent, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { rutas } from './rutas'
-import { tema } from './tema'
-
-function abrir(ruta: string) {
-  const router = createMemoryRouter(rutas, { initialEntries: [ruta] })
-  render(
-    <ThemeProvider theme={tema}>
-      <RouterProvider router={router} />
-    </ThemeProvider>,
-  )
-}
+import { abrir } from './test/abrir'
 
 describe('rutas', () => {
   it('muestra el inicio con las cuatro etapas', () => {

@@ -19,7 +19,7 @@ export function Inicio() {
         <Typography variant="h1" sx={{ fontSize: { xs: '2.25rem', md: '3.25rem' }, fontWeight: 800, mb: 2 }}>
           Los proyectos de tu agencia, de la solicitud al cierre
         </Typography>
-        <Typography variant="h6" component="p" color="text.secondary" sx={{ fontWeight: 400 }}>
+        <Typography variant="h6" component="p" color="textSecondary" sx={{ fontWeight: 400 }}>
           IGOR reúne en un solo lugar lo que una agencia de software y sus clientes necesitan para llevar un proyecto.
         </Typography>
       </Box>
@@ -44,7 +44,7 @@ export function Inicio() {
               <Typography variant="h6" component="h2" gutterBottom>
                 {titulo}
               </Typography>
-              <Typography color="text.secondary">{texto}</Typography>
+              <Typography color="textSecondary">{texto}</Typography>
             </CardContent>
           </Card>
         ))}

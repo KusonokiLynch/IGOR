@@ -8,7 +8,7 @@ export function NoEncontrada() {
       <Typography variant="h4" component="h1" gutterBottom>
         Esta página no existe
       </Typography>
-      <Typography color="text.secondary" sx={{ mb: 3 }}>
+      <Typography color="textSecondary" sx={{ mb: 3 }}>
         Revisa la dirección o vuelve al inicio.
       </Typography>
       <Button component={Link} to="/" variant="contained">

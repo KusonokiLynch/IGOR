@@ -2,6 +2,12 @@
 
 Registro de avances y decisiones, del más reciente al más antiguo.
 
+## 2026-12-15
+- **Mockups del Sprint 0** adjuntos en Jira (SCRUM-60, 7, 6, 59 y 8), como imagen y como HTML, en escritorio y celular. Por decisión del dueño no van en el repo.
+- **Pantallas del Sprint 0 en React (rama `feat/e1-pantallas`):** iniciar sesión, activar cuenta, recuperar y cambiar contraseña, panel según el rol y crear cuenta. 57 tests y 98 % de cobertura.
+- El back aún no tiene estos endpoints. El front define el contrato en `frontend/src/api/tipos.ts` y trae una API simulada (`npm run demo`) que no entra en la versión de producción.
+- **Dos decisiones del dueño** (falta pasarlas al backlog y a Jira): las cuentas de Cliente quedan para otro sprint, con la ficha de la empresa (HU-2.2); y el login responde lo mismo si el correo no existe o si la cuenta está sin activar.
+
 ## 2026-12-11
 - **T-10.3 en revisión (rama `feat/t-10.3-api`): se retiró el código viejo** (Mongo, Thymeleaf, correo con Gmail/Brevo, PDF; 56 clases y 35 plantillas). Sigue disponible en el historial de git y descrito en `docs/legado/`. El back ya no depende de MongoDB.
 - **Esqueleto de la API:** `com.igor.compartido` con la seguridad base (todo exige sesión salvo `/api/salud` y `/api/csrf`; permisos por rol con `@PreAuthorize`; cookie de sesión HttpOnly, Secure, SameSite=Lax, 30 min), CSRF con el token guardado en la sesión del servidor (el front lo pide a `/api/csrf` y lo manda en la cabecera `X-CSRF-TOKEN`), contraseñas con BCrypt, errores en Problem Details sin stack traces y Swagger en `/api/docs/ui` solo con el perfil `dev`. Sin CORS: Vercel reenvía `/api` (ADR 0004). 16 tests nuevos (30 en total) y 100 % de cobertura en el código nuevo.

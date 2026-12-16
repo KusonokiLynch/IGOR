@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   plugins: [react()],
+  // En desarrollo /api va al back local, igual que Vercel lo reenvía a Render en producción.
+  server: { proxy: { '/api': 'http://localhost:8080' } },
   test: {
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',

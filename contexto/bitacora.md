@@ -6,7 +6,7 @@ Registro de avances y decisiones, del más reciente al más antiguo.
 - **Mockups del Sprint 0** adjuntos en Jira (SCRUM-60, 7, 6, 59 y 8), como imagen y como HTML, en escritorio y celular. Por decisión del dueño no van en el repo.
 - **Pantallas del Sprint 0 en React (rama `feat/e1-pantallas`):** iniciar sesión, activar cuenta, recuperar y cambiar contraseña, panel según el rol y crear cuenta. 57 tests y 98 % de cobertura.
 - El back aún no tiene estos endpoints. El front define el contrato en `frontend/src/api/tipos.ts` y trae una API simulada (`npm run demo`) que no entra en la versión de producción.
-- **Dos decisiones del dueño** (falta pasarlas al backlog y a Jira): las cuentas de Cliente quedan para otro sprint, con la ficha de la empresa (HU-2.2); y el login responde lo mismo si el correo no existe o si la cuenta está sin activar.
+- **Dos decisiones del dueño** (backlog v1.4, HU-1.1 y HU-1.3 actualizadas en Jira): las cuentas de Cliente quedan para otro sprint, con la ficha de la empresa (HU-2.2); y el login responde lo mismo si el correo no existe o si la cuenta está sin activar.
 
 ## 2026-12-11
 - **T-10.3 en revisión (rama `feat/t-10.3-api`): se retiró el código viejo** (Mongo, Thymeleaf, correo con Gmail/Brevo, PDF; 56 clases y 35 plantillas). Sigue disponible en el historial de git y descrito en `docs/legado/`. El back ya no depende de MongoDB.

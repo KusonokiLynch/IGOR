@@ -2,8 +2,8 @@
 id: BACKLOG
 tipo: backlog
 estado: aprobado
-version: 1.3
-actualizado: 2026-12-08
+version: 1.4
+actualizado: 2026-12-15
 resumen: "10 épicas (E1..E10), historias HU-x.y en Gherkin y tareas técnicas T-10.x; fuente de verdad que se carga en Jira. Archivo largo: buscar por ID."
 relacionados: [docs/01-vision.md, docs/03-dominio.md, scripts/jira-cargar-backlog.ps1]
 ---
@@ -26,12 +26,14 @@ Que cada persona entre a IGOR de forma segura y llegue a un panel con lo que le 
 ### HU-1.1 · Crear cuenta
 **Como** Director **quiero** crear la cuenta de una persona con su rol **para** darle acceso a IGOR sin que tenga que registrarse por su cuenta.
 
+> Las cuentas con rol Cliente no se crean aquí: siempre pertenecen a una empresa y salen de su ficha (HU-2.2).
+
 - **Prioridad:** Must
 
 ```gherkin
 Escenario: Crear cuenta
   Dado que soy Director
-  Cuando creo una cuenta con nombre, correo, tipo y número de documento (CC, CE, NIT o pasaporte) y rol (Cliente, Trabajador, Supervisor o Director)
+  Cuando creo una cuenta con nombre, correo, tipo y número de documento (CC, CE, NIT o pasaporte) y rol (Trabajador, Supervisor o Director)
   Entonces la cuenta queda en estado "Pendiente de activación"
   Y la persona recibe un correo con un enlace de activación válido por 72 horas
 
@@ -102,10 +104,16 @@ Escenario: Credenciales incorrectas
   Entonces veo el mensaje "Correo o contraseña incorrectos"
   Y el mensaje no revela si el correo existe
 
-Escenario: Cuenta sin activar o desactivada
-  Dado que mi cuenta está "Pendiente de activación" o "Desactivada"
+Escenario: Cuenta sin activar
+  Dado que mi cuenta está "Pendiente de activación"
   Cuando intento iniciar sesión
-  Entonces el sistema no me deja entrar y me dice qué hacer
+  Entonces veo el mismo mensaje que si el correo no existiera
+  Y el mensaje me recuerda que, si es mi primera vez, active la cuenta desde el correo que recibí
+
+Escenario: Cuenta desactivada
+  Dado que mi cuenta está "Desactivada"
+  Cuando intento iniciar sesión con la contraseña correcta
+  Entonces el sistema no me deja entrar y me dice que hable con el Director
 
 Escenario: Bloqueo temporal por intentos fallidos
   Dado que fallé el inicio de sesión 5 veces seguidas

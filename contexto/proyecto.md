@@ -1,7 +1,7 @@
 # IGOR — Estado del proyecto
 
 > Este archivo se actualiza cada vez que algo cambia. El registro por fecha está en [bitacora.md](bitacora.md).
-> **Última actualización:** 2026-12-15 (pantallas del Sprint 0 en `main`, mockups adjuntos en Jira y backlog v1.4; T-10.5 en espera de la key de Render)
+> **Última actualización:** 2026-12-16 (Render configurado para el back nuevo; T-10.5 en revisión)
 
 ## Qué es
 Plataforma web para **agencias de software** que gestionan con sus clientes externos todo el ciclo de un proyecto: solicitud → evaluación → proyecto → planificación (hitos y tareas) → entregables → cierre, con historial automático y KPI. La visión completa está en [docs/01-vision.md](../docs/01-vision.md).
@@ -48,7 +48,8 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 | `feat/t-10.1-ci` | Workflow de CI/CD (T-10.1) y PostgreSQL con Flyway (T-10.2) | ✅ Fusionada (PR #8) |
 | `feat/t-10.3-api` | Retiro del código viejo (Mongo, Thymeleaf, correo) y esqueleto de la API (T-10.3) | ✅ Fusionada (PR #9) |
 | `feat/e1-pantallas` | Pantallas del Sprint 0 (HU-1.1 a HU-1.5) con API simulada | ✅ Fusionada (PR #10) |
-| `docs/backlog-1.4` | HU-1.1 y HU-1.3 con las decisiones del 2026-12-15 | 🔄 En revisión |
+| `docs/backlog-1.4` | HU-1.1 y HU-1.3 con las decisiones del 2026-12-15 | ✅ Fusionada (PR #11) |
+| `feat/t-10.5-despliegue` | Imagen de Docker, reenvío de `/api` en Vercel y guía de despliegue (T-10.5) | 🔄 En revisión |
 
 ## Sprint actual
 **Sprint 0** (2026-12-03 → 2026-12-17)
@@ -80,7 +81,8 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 ## Pendientes y riesgos
 - 🟡 RNF-USA-06 a medias: solo los nombres de roles, estados y documentos están centralizados (`frontend/src/textos.ts`); el resto de los textos vive en cada página.
 - 🔴 **Credenciales filtradas** en el historial público de git. **Gmail y Google OAuth** siguen pendientes de rotar (solo el dueño de las cuentas puede hacerlo). La de **MongoDB Atlas** deja de ser un riesgo si se confirma que el cluster fue eliminado (tarea T-10.6, SCRUM-57).
-- 🟠 Render: sigue con la app vieja caída (su cluster de MongoDB ya no existe). Con T-10.3 el back ya no depende de Mongo; falta conectarlo a Neon y publicarlo (T-10.5).
+- 🟠 **Render configurado, sin publicar aún (T-10.5):** servicio `IGOR` en Ohio, conectado a Neon, con chequeo en `/api/salud` y despliegue automático apagado. Falta guardar en GitHub el secreto `RENDER_DEPLOY_HOOK` y la variable `DESPLEGAR_BACKEND=true`. Detalle en el [ADR-0004](../docs/decisiones/0004-despliegue.md).
+- 🟡 En Render quedan 4 variables de la app vieja que ya no se usan (`MONGO_URI`, `MAIL_USER`, `MAIL_PASS`, `BREVO_API_KEY`). Falta que el dueño confirme si se borran.
 - ✅ **Quality Gate de `main` en verde** desde la fusión del PR #6 (2026-12-08). Los hotspots heredados quedaron fuera del código nuevo gracias a la línea base 0.1.0.
 - 🟡 SonarQube Cloud ya analiza desde el CI con cobertura (T-10.1), pero con el gate por defecto ("Sonar way": 80 %). Falta crear el gate propio de 90 % (ADR 0005).
 - ✅ Huecos del rescate: **decididos los 12** (2026-12-07) y sincronizados con Jira (HU-3.8 = SCRUM-63).
@@ -89,5 +91,4 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 - ✅ Librería de componentes de React: **MUI** (2026-12-09, ver ADR-0002).
 - ✅ **Frontend en Vercel:** <https://igor-two-amber.vercel.app> (proyecto `igor`). Lo publica el workflow en cada fusión a `main` (primera vez: PR #8, 2026-12-11). No conectar GitHub en Vercel: publicaría dos veces.
 - ✅ **Base de datos de desarrollo decidida (2026-12-08): Docker** (PostgreSQL 18 con docker-compose) y Testcontainers para los tests. Docker Desktop instalado y funcionando (2026-12-08).
-- ✅ **Neon creado** (2026-12-08): cuenta del dueño, PostgreSQL 18.7 (base `neondb`), región AWS US East 2 (Ohio). Solo producción; se conecta en T-10.5. **Render debe quedar en Ohio.** Detalle en ADR-0004.
-- 🟡 Render sigue apuntando a la raíz del repo: después de fusionar el monorepo hay que cambiar su **Root Directory** a `backend`.
+- ✅ **Neon creado** (2026-12-08): cuenta del dueño, PostgreSQL 18.7 (base `neondb`), región AWS US East 2 (Ohio). Solo producción; la usa la API de Render, también en Ohio. Detalle en ADR-0004.

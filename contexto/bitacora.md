@@ -2,6 +2,14 @@
 
 Registro de avances y decisiones, del más reciente al más antiguo.
 
+## 2026-12-20
+- **Publicación del back encendida en GitHub:** secreto `RENDER_DEPLOY_HOOK` guardado y variable `DESPLEGAR_BACKEND=true`. El primer despliegue sale al fusionar el PR #12.
+- **Render limpio:** con el visto bueno del dueño se borraron las 4 variables de la app vieja (`MONGO_URI`, `MAIL_USER`, `MAIL_PASS`, `BREVO_API_KEY`). Solo quedan las tres `DB_*`.
+
+## 2026-12-16
+- **T-10.5 en revisión (rama `feat/t-10.5-despliegue`):** Dockerfile en dos etapas y sin usuario root, máximo 5 conexiones a la base, Vercel reenvía `/api` a Render y guía de despliegue en el ADR-0004. La imagen se probó en local en modo producción.
+- **Render configurado:** se reutiliza el servicio que ya existía, porque está en Ohio. Conexión a Neon sin pooler (Flyway lo necesita), chequeo de salud en `/api/salud` y despliegue automático apagado, para que solo publique GitHub cuando pasen los tests.
+
 ## 2026-12-15
 - **Mockups del Sprint 0** adjuntos en Jira (SCRUM-60, 7, 6, 59 y 8), como imagen y como HTML, en escritorio y celular. Por decisión del dueño no van en el repo.
 - **Pantallas del Sprint 0 en React (rama `feat/e1-pantallas`):** iniciar sesión, activar cuenta, recuperar y cambiar contraseña, panel según el rol y crear cuenta. 57 tests y 98 % de cobertura.

@@ -10,14 +10,14 @@ const cuenta = (nombre: string, usuario: string, rol: Rol, estado: EstadoCuenta 
   estado,
 })
 
-/**
- * API de mentira para ver las pantallas sin el back (`npm run demo`) y para los tests.
- * Acepta cualquier contraseña de 10 caracteres o más. Los enlaces con token "vencido" o "usado" fallan.
- */
 function bloqueada() {
   return new ErrorApi(423, { codigo: 'CUENTA_BLOQUEADA', bloqueadaHasta: new Date(Date.now() + 15 * 60_000).toISOString() })
 }
 
+/**
+ * API de mentira para ver las pantallas sin el back (`npm run demo`) y para los tests.
+ * Acepta cualquier contraseña de 10 caracteres o más. Los enlaces con token "vencido" o "usado" fallan.
+ */
 export function crearApiSimulada(demora = 0): Api {
   const cuentas = [
     cuenta('Diana Directora', 'director', 'DIRECTOR'),

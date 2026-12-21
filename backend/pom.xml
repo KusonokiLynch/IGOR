@@ -73,6 +73,12 @@
 			<artifactId>spring-boot-starter-security</artifactId>
 		</dependency>
 
+		<!-- Memoria con vencimiento: límite de intentos de login por IP y por correo (RNF-SEG-04) -->
+		<dependency>
+			<groupId>com.github.ben-manes.caffeine</groupId>
+			<artifactId>caffeine</artifactId>
+		</dependency>
+
 		<!-- /api/salud: Render lo usa para saber si la app está viva -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

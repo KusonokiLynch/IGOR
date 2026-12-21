@@ -21,7 +21,7 @@ Con `npm run demo` entra en `/iniciar-sesion` con cualquier contraseña de 10 ca
 | `pendiente@example.com` | El mismo error que un correo que no existe |
 | `desactivada@example.com` | Que la cuenta está desactivada |
 
-Con una contraseña corta falla, y al sexto intento sale el bloqueo. Los enlaces del correo se prueban con `/activar?token=x` y `/restablecer?token=x`; con `token=vencido` o `token=usado` fallan.
+Con una contraseña corta falla, y al quinto intento sale el bloqueo. Los enlaces del correo se prueban con `/activar?token=x` y `/restablecer?token=x`; con `token=vencido` o `token=usado` fallan.
 
 ## Cómo está organizado
 - `src/api/`: lo único que habla con el back. `tipos.ts` es el contrato, `http.ts` la versión real y `simulada.ts` la de demostración y tests.

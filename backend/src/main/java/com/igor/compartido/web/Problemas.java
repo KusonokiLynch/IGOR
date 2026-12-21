@@ -30,7 +30,7 @@ public final class Problemas {
                 "Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento.");
     }
 
-    static ProblemDetail crear(HttpStatus estado, String titulo, String detalle) {
+    public static ProblemDetail crear(HttpStatus estado, String titulo, String detalle) {
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(estado, detalle);
         problema.setTitle(titulo);
         return problema;

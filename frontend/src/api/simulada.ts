@@ -10,6 +10,10 @@ const cuenta = (nombre: string, usuario: string, rol: Rol, estado: EstadoCuenta 
   estado,
 })
 
+function bloqueada() {
+  return new ErrorApi(423, { codigo: 'CUENTA_BLOQUEADA', bloqueadaHasta: new Date(Date.now() + 15 * 60_000).toISOString() })
+}
+
 /**
  * API de mentira para ver las pantallas sin el back (`npm run demo`) y para los tests.
  * Acepta cualquier contraseña de 10 caracteres o más. Los enlaces con token "vencido" o "usado" fallan.
@@ -49,14 +53,12 @@ export function crearApiSimulada(demora = 0): Api {
       await esperar()
       const clave = correo.toLowerCase()
       const previos = fallos.get(clave) ?? 0
-      if (previos >= 5) {
-        const bloqueadaHasta = new Date(Date.now() + 15 * 60_000).toISOString()
-        throw new ErrorApi(423, { codigo: 'CUENTA_BLOQUEADA', bloqueadaHasta })
-      }
+      if (previos >= 5) throw bloqueada()
       const encontrada = buscar(clave)
       // Una cuenta pendiente responde igual que un correo que no existe: no se revela que está registrada.
       if (!encontrada || encontrada.estado === 'PENDIENTE_ACTIVACION' || contrasena.length < MINIMO) {
         fallos.set(clave, previos + 1)
+        if (previos + 1 >= 5) throw bloqueada()
         throw new ErrorApi(401, { codigo: 'CREDENCIALES' })
       }
       if (encontrada.estado === 'DESACTIVADA') throw new ErrorApi(403, { codigo: 'CUENTA_DESACTIVADA' })

@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react'
+import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { api, ErrorApi } from '../../api'
 import { abrir, conSesionDe, escribir, pulsar, titulo } from '../../test/abrir'
@@ -37,8 +37,9 @@ describe('HU-1.3 · Iniciar y cerrar sesión', () => {
   })
 
   it.each([
-    [new ErrorApi(423, { codigo: 'CUENTA_BLOQUEADA', bloqueadaHasta: '2026-12-15T20:45:00Z' }), /a las 3:45/],
+    [new ErrorApi(423, { codigo: 'CUENTA_BLOQUEADA', bloqueadaHasta: '2026-12-15T20:45:00Z' }), /a las 3:45\sp\.\sm\.$/],
     [new ErrorApi(423, { codigo: 'CUENTA_BLOQUEADA' }), /en 15 minutos/],
+    [new ErrorApi(429, { codigo: 'DEMASIADOS_INTENTOS' }), 'Hay demasiados intentos desde tu red. Espera un minuto e inténtalo de nuevo.'],
     [new ErrorApi(0), /No pudimos conectar/],
     [new ErrorApi(500), /No pudimos iniciar tu sesión/],
   ])('explica el fallo %#', async (error, mensaje) => {
@@ -49,11 +50,28 @@ describe('HU-1.3 · Iniciar y cerrar sesión', () => {
     expect(screen.getByLabelText('Correo')).toHaveValue('director@example.com')
   })
 
-  it('bloquea después de 5 fallos seguidos', async () => {
-    for (let i = 0; i < 5; i++) await expect(api.iniciarSesion('bloqueo@example.com', 'mal')).rejects.toThrow()
+  it('bloquea al quinto fallo seguido', async () => {
+    for (let i = 0; i < 4; i++) await expect(api.iniciarSesion('bloqueo@example.com', 'mal')).rejects.toThrow()
     abrir('/iniciar-sesion')
-    entrar('bloqueo')
+    escribir('Correo', 'bloqueo@example.com')
+    escribir('Contraseña', 'mal')
+    pulsar('Iniciar sesión')
     expect(await screen.findByText(/Fallaste 5 veces seguidas/)).toBeInTheDocument()
+  })
+
+  it('mientras envía, el botón conserva su texto y no se puede repetir', async () => {
+    abrir('/iniciar-sesion')
+    entrar('director')
+    expect(screen.getByRole('button', { name: 'Iniciar sesión' })).toBeDisabled()
+    expect(screen.getByRole('progressbar')).toBeInTheDocument()
+    await titulo('Hola, Diana')
+  })
+
+  it('tiene el enlace al inicio y esconde el dibujo a los lectores de pantalla', () => {
+    abrir('/iniciar-sesion')
+    expect(within(screen.getByRole('banner')).getByRole('link', { name: 'IGOR' })).toHaveAttribute('href', '/')
+    // "Cliente" es una tarjeta del dibujo.
+    for (const tarjeta of screen.getAllByText('Cliente')) expect(tarjeta.closest('[aria-hidden="true"]')).not.toBeNull()
   })
 
   it('muestra y oculta la contraseña', () => {

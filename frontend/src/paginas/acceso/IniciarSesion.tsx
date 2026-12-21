@@ -31,8 +31,11 @@ function avisoDeError({ estado, problema }: ErrorApi): Aviso {
       return { tipo: 'warning', texto: 'Tu cuenta está desactivada. Habla con el Director de tu agencia.' }
     case 'CUENTA_BLOQUEADA': {
       const cuando = problema.bloqueadaHasta ? `a las ${hora.format(new Date(problema.bloqueadaHasta))}` : 'en 15 minutos'
-      return { tipo: 'error', texto: `Fallaste 5 veces seguidas. Puedes intentarlo de nuevo ${cuando}.` }
+      // La hora ya termina en punto ("3:45 p. m."): se quita para no dejar dos.
+      return { tipo: 'error', texto: `Fallaste 5 veces seguidas. Puedes intentarlo de nuevo ${cuando.replace(/\.$/, '')}.` }
     }
+    case 'DEMASIADOS_INTENTOS':
+      return { tipo: 'error', texto: 'Hay demasiados intentos desde tu red. Espera un minuto e inténtalo de nuevo.' }
     default:
       return { tipo: 'error', texto: estado === 0 ? SIN_CONEXION : 'No pudimos iniciar tu sesión. Inténtalo de nuevo.' }
   }

@@ -81,8 +81,7 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 ## Pendientes y riesgos
 - 🟡 RNF-USA-06 a medias: solo los nombres de roles, estados y documentos están centralizados (`frontend/src/textos.ts`); el resto de los textos vive en cada página.
 - 🔴 **Credenciales filtradas** en el historial público de git. **Gmail y Google OAuth** siguen pendientes de rotar (solo el dueño de las cuentas puede hacerlo). La de **MongoDB Atlas** deja de ser un riesgo si se confirma que el cluster fue eliminado (tarea T-10.6, SCRUM-57).
-- 🟠 **Render configurado, sin publicar aún (T-10.5):** servicio `IGOR` en Ohio, conectado a Neon, con chequeo en `/api/salud` y despliegue automático apagado. Falta guardar en GitHub el secreto `RENDER_DEPLOY_HOOK` y la variable `DESPLEGAR_BACKEND=true`. Detalle en el [ADR-0004](../docs/decisiones/0004-despliegue.md).
-- 🟡 En Render quedan 4 variables de la app vieja que ya no se usan (`MONGO_URI`, `MAIL_USER`, `MAIL_PASS`, `BREVO_API_KEY`). Falta que el dueño confirme si se borran.
+- 🟠 **Render configurado, sin publicar aún (T-10.5):** servicio `IGOR` en Ohio, conectado a Neon, con chequeo en `/api/salud` y despliegue automático apagado. El secreto `RENDER_DEPLOY_HOOK` y la variable `DESPLEGAR_BACKEND=true` ya están en GitHub: se publica al fusionar el PR #12, y ahí se comprueba por primera vez la conexión de Render con Neon. Detalle en el [ADR-0004](../docs/decisiones/0004-despliegue.md).
 - ✅ **Quality Gate de `main` en verde** desde la fusión del PR #6 (2026-12-08). Los hotspots heredados quedaron fuera del código nuevo gracias a la línea base 0.1.0.
 - 🟡 SonarQube Cloud ya analiza desde el CI con cobertura (T-10.1), pero con el gate por defecto ("Sonar way": 80 %). Falta crear el gate propio de 90 % (ADR 0005).
 - ✅ Huecos del rescate: **decididos los 12** (2026-12-07) y sincronizados con Jira (HU-3.8 = SCRUM-63).

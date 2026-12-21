@@ -1,6 +1,7 @@
 package com.igor.cuentas;
 
 import java.util.Locale;
+import java.util.UUID;
 
 import com.igor.compartido.seguridad.UsuarioActual;
 
@@ -14,13 +15,13 @@ class InicioDeSesion {
     private final ControlDeIntentos control;
     private final PasswordEncoder claves;
 
-    /** Hash de relleno para las cuentas que no existen o no tienen contraseña. */
+    /** Hash de una contraseña al azar que nadie conoce, para las cuentas que no existen o no tienen contraseña. */
     private final String hashDeRelleno;
 
     InicioDeSesion(ControlDeIntentos control, PasswordEncoder claves) {
         this.control = control;
         this.claves = claves;
-        this.hashDeRelleno = claves.encode("relleno");
+        this.hashDeRelleno = claves.encode(UUID.randomUUID().toString());
     }
 
     // Sin @Transactional a propósito: BCrypt es lento y no debe retener una conexión a la base.

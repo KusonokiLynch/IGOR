@@ -1,7 +1,7 @@
 # IGOR — Estado del proyecto
 
 > Este archivo se actualiza cada vez que algo cambia. El registro por fecha está en [bitacora.md](bitacora.md).
-> **Última actualización:** 2026-12-16 (Render configurado para el back nuevo; T-10.5 en revisión)
+> **Última actualización:** 2026-12-20 (HU-1.3 y nuevo diseño del acceso, en revisión)
 
 ## Qué es
 Plataforma web para **agencias de software** que gestionan con sus clientes externos todo el ciclo de un proyecto: solicitud → evaluación → proyecto → planificación (hitos y tareas) → entregables → cierre, con historial automático y KPI. La visión completa está en [docs/01-vision.md](../docs/01-vision.md).
@@ -29,7 +29,7 @@ Nació como proyecto de grado del SENA (Spring MVC + MongoDB + Thymeleaf). Ahora
 
 ## Estructura del repo (monorepo)
 ```
-backend/    API Spring Boot: com.igor.compartido (seguridad, errores) + un paquete por módulo
+backend/    API Spring Boot: com.igor.compartido (seguridad, errores) + un paquete por módulo (com.igor.cuentas)
 frontend/   React + TypeScript + MUI
 docs/          documentación del producto
 aprendizaje/   lecciones (arquitectura, IA, React)
@@ -49,7 +49,8 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 | `feat/t-10.3-api` | Retiro del código viejo (Mongo, Thymeleaf, correo) y esqueleto de la API (T-10.3) | ✅ Fusionada (PR #9) |
 | `feat/e1-pantallas` | Pantallas del Sprint 0 (HU-1.1 a HU-1.5) con API simulada | ✅ Fusionada (PR #10) |
 | `docs/backlog-1.4` | HU-1.1 y HU-1.3 con las decisiones del 2026-12-15 | ✅ Fusionada (PR #11) |
-| `feat/t-10.5-despliegue` | Imagen de Docker, reenvío de `/api` en Vercel y guía de despliegue (T-10.5) | 🔄 En revisión |
+| `feat/t-10.5-despliegue` | Imagen de Docker, reenvío de `/api` en Vercel y guía de despliegue (T-10.5) | ✅ Fusionada (PR #12) |
+| `feat/login-diseno` | Diseño "la mesa" del acceso, API de sesión (HU-1.3) y subagentes `paco` y `ramiro` | 🔄 En revisión |
 
 ## Sprint actual
 **Sprint 0** (2026-12-03 → 2026-12-17)
@@ -59,7 +60,7 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 |----------|------|--------|
 | HU-1.1 Crear cuenta | SCRUM-60 | Mockup y pantalla listos; falta la API |
 | HU-1.2 Activar cuenta | SCRUM-7 | Mockup y pantalla listos; falta la API |
-| HU-1.3 Iniciar y cerrar sesión | SCRUM-6 | Mockup y pantalla listos; falta la API |
+| HU-1.3 Iniciar y cerrar sesión | SCRUM-6 | API y pantalla listas, en revisión |
 | HU-1.4 Panel de inicio según el rol | SCRUM-59 | Mockup y pantalla listos; falta la API |
 | HU-1.5 Recuperar contraseña | SCRUM-8 | Mockup y pantalla listos; falta la API |
 
@@ -81,7 +82,11 @@ En Render hay que configurar **Root Directory = `backend`** para que encuentre e
 ## Pendientes y riesgos
 - 🟡 RNF-USA-06 a medias: solo los nombres de roles, estados y documentos están centralizados (`frontend/src/textos.ts`); el resto de los textos vive en cada página.
 - 🔴 **Credenciales filtradas** en el historial público de git. **Gmail y Google OAuth** siguen pendientes de rotar (solo el dueño de las cuentas puede hacerlo). La de **MongoDB Atlas** deja de ser un riesgo si se confirma que el cluster fue eliminado (tarea T-10.6, SCRUM-57).
-- 🟠 **Render configurado, sin publicar aún (T-10.5):** servicio `IGOR` en Ohio, conectado a Neon, con chequeo en `/api/salud` y despliegue automático apagado. El secreto `RENDER_DEPLOY_HOOK` y la variable `DESPLEGAR_BACKEND=true` ya están en GitHub: se publica al fusionar el PR #12, y ahí se comprueba por primera vez la conexión de Render con Neon. Detalle en el [ADR-0004](../docs/decisiones/0004-despliegue.md).
+- ✅ **Back publicado (T-10.5, 2026-12-20):** Render conectado a Neon, migración V1 aplicada y `/api` funcionando a través de Vercel. Detalle en el [ADR-0004](../docs/decisiones/0004-despliegue.md).
+- 🟡 **Arranque lento en el plan gratis de Render:** el back tarda unos 2 minutos en arrancar. Render lo duerme tras un rato sin uso, así que la primera visita espera eso.
+- 🟡 **El límite por IP se puede esquivar** llamando a Render directamente con una cabecera `X-Forwarded-For` falsa. El bloqueo por cuenta sí se mantiene. Para cerrarlo haría falta que Render solo acepte lo que llega de Vercel.
+- 🟡 La sesión vive en la memoria del back: cada despliegue o cada vez que Render se duerme cierra todas las sesiones. Se resuelve con Spring Session JDBC.
+- 🟡 Flyway avisa que PostgreSQL 18 (Neon) es más nuevo que lo que tiene probado. La migración funcionó; revisar al actualizar dependencias.
 - ✅ **Quality Gate de `main` en verde** desde la fusión del PR #6 (2026-12-08). Los hotspots heredados quedaron fuera del código nuevo gracias a la línea base 0.1.0.
 - 🟡 SonarQube Cloud ya analiza desde el CI con cobertura (T-10.1), pero con el gate por defecto ("Sonar way": 80 %). Falta crear el gate propio de 90 % (ADR 0005).
 - ✅ Huecos del rescate: **decididos los 12** (2026-12-07) y sincronizados con Jira (HU-3.8 = SCRUM-63).

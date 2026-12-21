@@ -3,6 +3,13 @@
 Registro de avances y decisiones, del más reciente al más antiguo.
 
 ## 2026-12-20
+- **HU-1.3, API de sesión (rama `feat/login-diseno`):** módulo `com.igor.cuentas` con `POST`, `GET` y `DELETE /api/sesion`. Al entrar cambian el id de la sesión y el token CSRF. Bloqueo de 15 min al quinto fallo y máximo 20 peticiones por minuto por IP (RNF-SEG-04). 17 tests nuevos (47 en total).
+- **Por qué los correos que no existen también se bloquean:** si solo se bloquearan los registrados, fallar 5 veces diría cuáles existen. Los que no tienen cuenta se cuentan en memoria (Caffeine); los reales, en la base.
+- **Por qué el intento se suma antes de revisar la contraseña:** al revés, muchas peticiones simultáneas probarían más de 5 contraseñas. Hay un test con 10 a la vez.
+- **Nuevo diseño del acceso, "la mesa":** el dueño lo escogió entre 3 mockups. Lo usan iniciar sesión, recuperar y activar. Letra Bricolage Grotesque en toda la app, cargada desde Google Fonts por decisión del dueño.
+- **Dos subagentes nuevos** en `.claude/agents/`: `paco` (UX/UI) y `ramiro` (front y conexión con la API).
+- **Primera cuenta de Director creada en Neon** directamente en la base, porque nadie más puede crear la primera. El nombre y el documento son provisionales.
+- **T-10.5 terminada: primer despliegue completo.** PR #12 fusionado; GitHub probó y publicó front y back. Comprobado: salud OK directo y por Vercel, migración V1 aplicada en Neon, Swagger cerrado en producción, cookie de sesión segura y 401 sin sesión. Arranque del back: 116 s.
 - **Publicación del back encendida en GitHub:** secreto `RENDER_DEPLOY_HOOK` guardado y variable `DESPLEGAR_BACKEND=true`. El primer despliegue sale al fusionar el PR #12.
 - **Render limpio:** con el visto bueno del dueño se borraron las 4 variables de la app vieja (`MONGO_URI`, `MAIL_USER`, `MAIL_PASS`, `BREVO_API_KEY`). Solo quedan las tres `DB_*`.
 
